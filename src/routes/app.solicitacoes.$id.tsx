@@ -201,7 +201,7 @@ function SolicitacaoDetail() {
 
       {/* Ações do fluxo */}
       {(showSubmit || showAdvance || showReject || showCancel) && (
-        <Card className="flex flex-wrap items-center gap-2 p-4">
+        <Card className="flex flex-wrap items-center gap-2 p-4 no-print">
           {showSubmit && (
             <Button onClick={() => submit.mutate()} disabled={submit.isPending}>
               <Send className="mr-2 h-4 w-4" /> Enviar para aprovação
