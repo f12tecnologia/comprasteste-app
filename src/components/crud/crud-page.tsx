@@ -29,24 +29,28 @@ import {
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 
-export interface Column<T> {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export interface Column<T = any> {
   key: string;
   label: string;
   render?: (row: T) => ReactNode;
   className?: string;
 }
 
-interface CrudPageProps<T extends { id: string; is_active?: boolean }> {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Row = { id: string; is_active?: boolean } & Record<string, any>;
+
+interface CrudPageProps {
   title: string;
   description: string;
   icon: React.ComponentType<{ className?: string }>;
-  data: T[] | undefined;
+  data: Row[] | undefined;
   isLoading: boolean;
-  columns: Column<T>[];
-  searchFields?: (keyof T)[];
+  columns: Column<Row>[];
+  searchFields?: string[];
   onCreate: () => void;
-  onEdit: (row: T) => void;
-  onDelete: (row: T) => Promise<void> | void;
+  onEdit: (row: Row) => void;
+  onDelete: (row: Row) => Promise<void> | void;
   formOpen: boolean;
   setFormOpen: (open: boolean) => void;
   formTitle: string;
@@ -56,7 +60,7 @@ interface CrudPageProps<T extends { id: string; is_active?: boolean }> {
   children: ReactNode; // form fields
 }
 
-export function CrudPage<T extends { id: string; is_active?: boolean; created_at?: string }>({
+export function CrudPage({
   title,
   description,
   icon: Icon,
@@ -74,14 +78,14 @@ export function CrudPage<T extends { id: string; is_active?: boolean; created_at
   formSubmit,
   formSubmitting,
   children,
-}: CrudPageProps<T>) {
+}: CrudPageProps) {
   const [search, setSearch] = useState("");
-  const [confirmDelete, setConfirmDelete] = useState<T | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState<Row | null>(null);
 
   const rows = (data ?? []).filter((r) => {
     if (!search || !searchFields?.length) return true;
     const q = search.toLowerCase();
-    return searchFields.some((f) => String(r[f] ?? "").toLowerCase().includes(q));
+    return searchFields.some((f) => String((r as Record<string, unknown>)[f] ?? "").toLowerCase().includes(q));
   });
 
   return (
