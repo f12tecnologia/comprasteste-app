@@ -18,6 +18,9 @@ import { Route as AppFinanceiroRouteImport } from './routes/app.financeiro'
 import { Route as AppEstoqueRouteImport } from './routes/app.estoque'
 import { Route as AppComprasRouteImport } from './routes/app.compras'
 import { Route as AppAprovacoesRouteImport } from './routes/app.aprovacoes'
+import { Route as AppAdminItensRouteImport } from './routes/app.admin.itens'
+import { Route as AppAdminFornecedoresRouteImport } from './routes/app.admin.fornecedores'
+import { Route as AppAdminEmpresasRouteImport } from './routes/app.admin.empresas'
 import { Route as AppAdminDestinosRouteImport } from './routes/app.admin.destinos'
 import { Route as AppAdminDepartamentosRouteImport } from './routes/app.admin.departamentos'
 import { Route as AppAdminConfigRouteImport } from './routes/app.admin.config'
@@ -68,6 +71,21 @@ const AppAprovacoesRoute = AppAprovacoesRouteImport.update({
   path: '/aprovacoes',
   getParentRoute: () => AppRoute,
 } as any)
+const AppAdminItensRoute = AppAdminItensRouteImport.update({
+  id: '/admin/itens',
+  path: '/admin/itens',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAdminFornecedoresRoute = AppAdminFornecedoresRouteImport.update({
+  id: '/admin/fornecedores',
+  path: '/admin/fornecedores',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAdminEmpresasRoute = AppAdminEmpresasRouteImport.update({
+  id: '/admin/empresas',
+  path: '/admin/empresas',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppAdminDestinosRoute = AppAdminDestinosRouteImport.update({
   id: '/admin/destinos',
   path: '/admin/destinos',
@@ -103,6 +121,9 @@ export interface FileRoutesByFullPath {
   '/app/admin/config': typeof AppAdminConfigRoute
   '/app/admin/departamentos': typeof AppAdminDepartamentosRoute
   '/app/admin/destinos': typeof AppAdminDestinosRoute
+  '/app/admin/empresas': typeof AppAdminEmpresasRoute
+  '/app/admin/fornecedores': typeof AppAdminFornecedoresRoute
+  '/app/admin/itens': typeof AppAdminItensRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -117,6 +138,9 @@ export interface FileRoutesByTo {
   '/app/admin/config': typeof AppAdminConfigRoute
   '/app/admin/departamentos': typeof AppAdminDepartamentosRoute
   '/app/admin/destinos': typeof AppAdminDestinosRoute
+  '/app/admin/empresas': typeof AppAdminEmpresasRoute
+  '/app/admin/fornecedores': typeof AppAdminFornecedoresRoute
+  '/app/admin/itens': typeof AppAdminItensRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -133,6 +157,9 @@ export interface FileRoutesById {
   '/app/admin/config': typeof AppAdminConfigRoute
   '/app/admin/departamentos': typeof AppAdminDepartamentosRoute
   '/app/admin/destinos': typeof AppAdminDestinosRoute
+  '/app/admin/empresas': typeof AppAdminEmpresasRoute
+  '/app/admin/fornecedores': typeof AppAdminFornecedoresRoute
+  '/app/admin/itens': typeof AppAdminItensRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -150,6 +177,9 @@ export interface FileRouteTypes {
     | '/app/admin/config'
     | '/app/admin/departamentos'
     | '/app/admin/destinos'
+    | '/app/admin/empresas'
+    | '/app/admin/fornecedores'
+    | '/app/admin/itens'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -164,6 +194,9 @@ export interface FileRouteTypes {
     | '/app/admin/config'
     | '/app/admin/departamentos'
     | '/app/admin/destinos'
+    | '/app/admin/empresas'
+    | '/app/admin/fornecedores'
+    | '/app/admin/itens'
   id:
     | '__root__'
     | '/'
@@ -179,6 +212,9 @@ export interface FileRouteTypes {
     | '/app/admin/config'
     | '/app/admin/departamentos'
     | '/app/admin/destinos'
+    | '/app/admin/empresas'
+    | '/app/admin/fornecedores'
+    | '/app/admin/itens'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -252,6 +288,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAprovacoesRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/admin/itens': {
+      id: '/app/admin/itens'
+      path: '/admin/itens'
+      fullPath: '/app/admin/itens'
+      preLoaderRoute: typeof AppAdminItensRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/admin/fornecedores': {
+      id: '/app/admin/fornecedores'
+      path: '/admin/fornecedores'
+      fullPath: '/app/admin/fornecedores'
+      preLoaderRoute: typeof AppAdminFornecedoresRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/admin/empresas': {
+      id: '/app/admin/empresas'
+      path: '/admin/empresas'
+      fullPath: '/app/admin/empresas'
+      preLoaderRoute: typeof AppAdminEmpresasRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/admin/destinos': {
       id: '/app/admin/destinos'
       path: '/admin/destinos'
@@ -294,6 +351,9 @@ interface AppRouteChildren {
   AppAdminConfigRoute: typeof AppAdminConfigRoute
   AppAdminDepartamentosRoute: typeof AppAdminDepartamentosRoute
   AppAdminDestinosRoute: typeof AppAdminDestinosRoute
+  AppAdminEmpresasRoute: typeof AppAdminEmpresasRoute
+  AppAdminFornecedoresRoute: typeof AppAdminFornecedoresRoute
+  AppAdminItensRoute: typeof AppAdminItensRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -307,6 +367,9 @@ const AppRouteChildren: AppRouteChildren = {
   AppAdminConfigRoute: AppAdminConfigRoute,
   AppAdminDepartamentosRoute: AppAdminDepartamentosRoute,
   AppAdminDestinosRoute: AppAdminDestinosRoute,
+  AppAdminEmpresasRoute: AppAdminEmpresasRoute,
+  AppAdminFornecedoresRoute: AppAdminFornecedoresRoute,
+  AppAdminItensRoute: AppAdminItensRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
