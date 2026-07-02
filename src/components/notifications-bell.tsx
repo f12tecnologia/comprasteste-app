@@ -162,7 +162,7 @@ export function NotificationsBell() {
                         onClick={() => {
                           if (!n.read_at) markRead.mutate(n.id);
                           setOpen(false);
-                          navigate({ to: n.link! });
+                          navigate({ to: n.link as never });
                         }}
                         className="block text-left font-medium hover:underline"
                       >
