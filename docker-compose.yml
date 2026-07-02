@@ -1,0 +1,41 @@
+# Compras-app: aplicação + PostgreSQL
+# Uso: docker compose up -d
+# Variáveis: use arquivo .env na raiz ou defina no aaPanel.
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: compras-app-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-compras_db}
+    volumes:
+      - compras_app_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-compras_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: compras-app
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-5000}:5000"
+    environment:
+      EXTERNAL_DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@db:5432/${POSTGRES_DB:-compras_db}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@db:5432/${POSTGRES_DB:-compras_db}
+      SESSION_SECRET: ${SESSION_SECRET:-change-me-in-production}
+      ENVIRONMENT: ${ENVIRONMENT:-production}
+      PORT: "5000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  compras_app_data:

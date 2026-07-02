@@ -1,0 +1,28 @@
+[Unit]
+Description=Compras App - Sistema de Controle de Solicitações
+After=network.target postgresql.service
+
+[Service]
+Type=notify
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/compras-app
+Environment="PATH=/opt/compras-app/venv/bin"
+EnvironmentFile=/opt/compras-app/.env
+ExecStart=/opt/compras-app/venv/bin/gunicorn -c gunicorn_config.py main:app
+ExecReload=/bin/kill -s HUP $MAINPID
+Restart=always
+RestartSec=10
+
+# Segurança
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/compras-app
+
+# Limites de recursos
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target
