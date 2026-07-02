@@ -18,6 +18,8 @@ import {
   Truck,
   Package,
   Users as UsersIcon,
+  BarChart3,
+  User as UserIcon,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -45,7 +47,15 @@ interface NavItem {
 const NAV: { section: string; items: NavItem[] }[] = [
   {
     section: "Geral",
-    items: [{ to: "/app", label: "Dashboard", icon: LayoutDashboard }],
+    items: [
+      { to: "/app", label: "Dashboard", icon: LayoutDashboard },
+      {
+        to: "/app/relatorios",
+        label: "Relatórios",
+        icon: BarChart3,
+        roles: ["admin", "gerente", "gerente_compras", "financeiro"],
+      },
+    ],
   },
   {
     section: "Solicitações",
@@ -223,6 +233,11 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
         <DropdownMenuContent align="end" className="w-56">
           <DropdownMenuLabel>Minha conta</DropdownMenuLabel>
           <DropdownMenuSeparator />
+          <DropdownMenuItem asChild>
+            <Link to="/app/perfil">
+              <UserIcon className="mr-2 h-4 w-4" /> Meu perfil
+            </Link>
+          </DropdownMenuItem>
           <DropdownMenuItem onClick={handleSignOut}>
             <LogOut className="mr-2 h-4 w-4" /> Sair
           </DropdownMenuItem>
