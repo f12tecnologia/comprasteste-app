@@ -2,8 +2,11 @@ import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Download } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { downloadCSV } from "@/lib/export-csv";
 import {
   STATUS_LABEL,
   STATUS_TONE,
@@ -58,12 +61,34 @@ export function WorkQueue({
 
   return (
     <div className="space-y-6">
-      <div>
-        <div className="flex items-center gap-2">
-          <Icon className="h-5 w-5 text-primary" />
-          <h1 className="font-heading text-2xl font-semibold">{title}</h1>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <div className="flex items-center gap-2">
+            <Icon className="h-5 w-5 text-primary" />
+            <h1 className="font-heading text-2xl font-semibold">{title}</h1>
+          </div>
+          <p className="text-sm text-muted-foreground">{description}</p>
         </div>
-        <p className="text-sm text-muted-foreground">{description}</p>
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={(activeQ.data ?? []).length === 0}
+          onClick={() =>
+            downloadCSV(
+              `${title.toLowerCase().replace(/\s+/g, "-")}-${new Date().toISOString().slice(0, 10)}.csv`,
+              (activeQ.data ?? []).map((s) => ({
+                numero: s.number,
+                titulo: s.title,
+                status: STATUS_LABEL[s.status],
+                prioridade: PRIORITY_LABEL[s.priority],
+                total: s.final_total ?? s.estimated_total,
+                enviada_em: s.submitted_at,
+              })),
+            )
+          }
+        >
+          <Download className="mr-2 h-4 w-4" /> Exportar CSV
+        </Button>
       </div>
 
       <QueueTable
