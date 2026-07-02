@@ -33,6 +33,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useAuth, ROLE_LABELS, type AppRole } from "@/lib/auth-context";
 import { cn } from "@/lib/utils";
+import { NotificationsBell } from "@/components/notifications-bell";
 
 interface NavItem {
   to: string;
@@ -198,7 +199,9 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
         <Menu className="h-5 w-5" />
       </Button>
       <div className="hidden md:block" />
-      <DropdownMenu>
+      <div className="flex items-center gap-2">
+        <NotificationsBell />
+        <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" className="gap-2 px-2">
             <Avatar className="h-8 w-8">
@@ -224,7 +227,8 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
             <LogOut className="mr-2 h-4 w-4" /> Sair
           </DropdownMenuItem>
         </DropdownMenuContent>
-      </DropdownMenu>
+        </DropdownMenu>
+      </div>
     </header>
   );
 }
