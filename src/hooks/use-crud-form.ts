@@ -16,7 +16,8 @@ export function useCrudForm<T extends Record<string, unknown>>(initial: T) {
   const openEdit = (row: { id: string } & Record<string, unknown>) => {
     const next = { ...initial };
     for (const k of Object.keys(initial) as (keyof T)[]) {
-      if (k in row) (next as Record<string, unknown>)[k as string] = row[k];
+      const key = k as string;
+      if (key in row) (next as Record<string, unknown>)[key] = (row as Record<string, unknown>)[key];
     }
     setValues(next);
     setEditingId(row.id);
