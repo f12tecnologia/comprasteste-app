@@ -14,9 +14,7 @@ import { Route as AppRouteImport } from './routes/app'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppSolicitacoesRouteImport } from './routes/app.solicitacoes'
-import { Route as AppFinanceiroRouteImport } from './routes/app.financeiro'
 import { Route as AppEstoqueRouteImport } from './routes/app.estoque'
-import { Route as AppComprasRouteImport } from './routes/app.compras'
 import { Route as AppAprovacoesRouteImport } from './routes/app.aprovacoes'
 import { Route as AppSolicitacoesNovaRouteImport } from './routes/app.solicitacoes.nova'
 import { Route as AppSolicitacoesIdRouteImport } from './routes/app.solicitacoes.$id'
@@ -54,19 +52,9 @@ const AppSolicitacoesRoute = AppSolicitacoesRouteImport.update({
   path: '/solicitacoes',
   getParentRoute: () => AppRoute,
 } as any)
-const AppFinanceiroRoute = AppFinanceiroRouteImport.update({
-  id: '/financeiro',
-  path: '/financeiro',
-  getParentRoute: () => AppRoute,
-} as any)
 const AppEstoqueRoute = AppEstoqueRouteImport.update({
   id: '/estoque',
   path: '/estoque',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppComprasRoute = AppComprasRouteImport.update({
-  id: '/compras',
-  path: '/compras',
   getParentRoute: () => AppRoute,
 } as any)
 const AppAprovacoesRoute = AppAprovacoesRouteImport.update({
@@ -130,9 +118,7 @@ export interface FileRoutesByFullPath {
   '/app': typeof AppRouteWithChildren
   '/auth': typeof AuthRoute
   '/app/aprovacoes': typeof AppAprovacoesRoute
-  '/app/compras': typeof AppComprasRoute
   '/app/estoque': typeof AppEstoqueRoute
-  '/app/financeiro': typeof AppFinanceiroRoute
   '/app/solicitacoes': typeof AppSolicitacoesRouteWithChildren
   '/app/': typeof AppIndexRoute
   '/app/admin/categorias': typeof AppAdminCategoriasRoute
@@ -150,9 +136,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/app/aprovacoes': typeof AppAprovacoesRoute
-  '/app/compras': typeof AppComprasRoute
   '/app/estoque': typeof AppEstoqueRoute
-  '/app/financeiro': typeof AppFinanceiroRoute
   '/app/solicitacoes': typeof AppSolicitacoesRouteWithChildren
   '/app': typeof AppIndexRoute
   '/app/admin/categorias': typeof AppAdminCategoriasRoute
@@ -172,9 +156,7 @@ export interface FileRoutesById {
   '/app': typeof AppRouteWithChildren
   '/auth': typeof AuthRoute
   '/app/aprovacoes': typeof AppAprovacoesRoute
-  '/app/compras': typeof AppComprasRoute
   '/app/estoque': typeof AppEstoqueRoute
-  '/app/financeiro': typeof AppFinanceiroRoute
   '/app/solicitacoes': typeof AppSolicitacoesRouteWithChildren
   '/app/': typeof AppIndexRoute
   '/app/admin/categorias': typeof AppAdminCategoriasRoute
@@ -195,9 +177,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/auth'
     | '/app/aprovacoes'
-    | '/app/compras'
     | '/app/estoque'
-    | '/app/financeiro'
     | '/app/solicitacoes'
     | '/app/'
     | '/app/admin/categorias'
@@ -215,9 +195,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/app/aprovacoes'
-    | '/app/compras'
     | '/app/estoque'
-    | '/app/financeiro'
     | '/app/solicitacoes'
     | '/app'
     | '/app/admin/categorias'
@@ -236,9 +214,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/auth'
     | '/app/aprovacoes'
-    | '/app/compras'
     | '/app/estoque'
-    | '/app/financeiro'
     | '/app/solicitacoes'
     | '/app/'
     | '/app/admin/categorias'
@@ -296,25 +272,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSolicitacoesRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/financeiro': {
-      id: '/app/financeiro'
-      path: '/financeiro'
-      fullPath: '/app/financeiro'
-      preLoaderRoute: typeof AppFinanceiroRouteImport
-      parentRoute: typeof AppRoute
-    }
     '/app/estoque': {
       id: '/app/estoque'
       path: '/estoque'
       fullPath: '/app/estoque'
       preLoaderRoute: typeof AppEstoqueRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/compras': {
-      id: '/app/compras'
-      path: '/compras'
-      fullPath: '/app/compras'
-      preLoaderRoute: typeof AppComprasRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/aprovacoes': {
@@ -413,9 +375,7 @@ const AppSolicitacoesRouteWithChildren = AppSolicitacoesRoute._addFileChildren(
 
 interface AppRouteChildren {
   AppAprovacoesRoute: typeof AppAprovacoesRoute
-  AppComprasRoute: typeof AppComprasRoute
   AppEstoqueRoute: typeof AppEstoqueRoute
-  AppFinanceiroRoute: typeof AppFinanceiroRoute
   AppSolicitacoesRoute: typeof AppSolicitacoesRouteWithChildren
   AppIndexRoute: typeof AppIndexRoute
   AppAdminCategoriasRoute: typeof AppAdminCategoriasRoute
@@ -430,9 +390,7 @@ interface AppRouteChildren {
 
 const AppRouteChildren: AppRouteChildren = {
   AppAprovacoesRoute: AppAprovacoesRoute,
-  AppComprasRoute: AppComprasRoute,
   AppEstoqueRoute: AppEstoqueRoute,
-  AppFinanceiroRoute: AppFinanceiroRoute,
   AppSolicitacoesRoute: AppSolicitacoesRouteWithChildren,
   AppIndexRoute: AppIndexRoute,
   AppAdminCategoriasRoute: AppAdminCategoriasRoute,
