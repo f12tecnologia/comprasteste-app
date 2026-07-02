@@ -7,6 +7,9 @@ export type SolicitationRow = Database["public"]["Tables"]["solicitations"]["Row
 export type SolicitationItemRow = Database["public"]["Tables"]["solicitation_items"]["Row"];
 export type SolicitationHistoryRow = Database["public"]["Tables"]["solicitation_history"]["Row"];
 export type SolicitationCommentRow = Database["public"]["Tables"]["solicitation_comments"]["Row"];
+export type QuotationRow = Database["public"]["Tables"]["quotations"]["Row"];
+export type QuotationItemRow = Database["public"]["Tables"]["quotation_items"]["Row"];
+export type SolicitationAttachmentRow = Database["public"]["Tables"]["solicitation_attachments"]["Row"];
 
 export const STATUS_LABEL: Record<SolicitationStatus, string> = {
   rascunho: "Rascunho",

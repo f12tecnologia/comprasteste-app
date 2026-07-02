@@ -231,6 +231,123 @@ export type Database = {
           },
         ]
       }
+      quotation_items: {
+        Row: {
+          created_at: string
+          delivery_days: number | null
+          id: string
+          notes: string | null
+          quantity: number
+          quotation_id: string
+          solicitation_item_id: string
+          total: number | null
+          unit_price: number
+        }
+        Insert: {
+          created_at?: string
+          delivery_days?: number | null
+          id?: string
+          notes?: string | null
+          quantity?: number
+          quotation_id: string
+          solicitation_item_id: string
+          total?: number | null
+          unit_price?: number
+        }
+        Update: {
+          created_at?: string
+          delivery_days?: number | null
+          id?: string
+          notes?: string | null
+          quantity?: number
+          quotation_id?: string
+          solicitation_item_id?: string
+          total?: number | null
+          unit_price?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quotation_items_quotation_id_fkey"
+            columns: ["quotation_id"]
+            isOneToOne: false
+            referencedRelation: "quotations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "quotation_items_solicitation_item_id_fkey"
+            columns: ["solicitation_item_id"]
+            isOneToOne: false
+            referencedRelation: "solicitation_items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quotations: {
+        Row: {
+          created_at: string
+          created_by: string
+          delivery_days: number | null
+          discount: number
+          id: string
+          is_winner: boolean
+          items_total: number
+          notes: string | null
+          payment_terms: string | null
+          shipping_cost: number
+          solicitation_id: string
+          supplier_id: string
+          total: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by: string
+          delivery_days?: number | null
+          discount?: number
+          id?: string
+          is_winner?: boolean
+          items_total?: number
+          notes?: string | null
+          payment_terms?: string | null
+          shipping_cost?: number
+          solicitation_id: string
+          supplier_id: string
+          total?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          delivery_days?: number | null
+          discount?: number
+          id?: string
+          is_winner?: boolean
+          items_total?: number
+          notes?: string | null
+          payment_terms?: string | null
+          shipping_cost?: number
+          solicitation_id?: string
+          supplier_id?: string
+          total?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quotations_solicitation_id_fkey"
+            columns: ["solicitation_id"]
+            isOneToOne: false
+            referencedRelation: "solicitations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "quotations_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "suppliers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       solicitation_attachments: {
         Row: {
           created_at: string
@@ -438,11 +555,13 @@ export type Database = {
           estimated_total: number
           final_total: number | null
           id: string
+          invoice_number: string | null
           justification: string | null
           needed_by: string | null
           number: string
           paid_at: string | null
           paid_by: string | null
+          payment_method: string | null
           priority: Database["public"]["Enums"]["solicitation_priority"]
           rejected_at: string | null
           rejected_by: string | null
@@ -451,7 +570,9 @@ export type Database = {
           status: Database["public"]["Enums"]["solicitation_status"]
           submitted_at: string | null
           title: string
+          tracking_code: string | null
           updated_at: string
+          winning_supplier_id: string | null
         }
         Insert: {
           approved_manager_at?: string | null
@@ -468,11 +589,13 @@ export type Database = {
           estimated_total?: number
           final_total?: number | null
           id?: string
+          invoice_number?: string | null
           justification?: string | null
           needed_by?: string | null
           number?: string
           paid_at?: string | null
           paid_by?: string | null
+          payment_method?: string | null
           priority?: Database["public"]["Enums"]["solicitation_priority"]
           rejected_at?: string | null
           rejected_by?: string | null
@@ -481,7 +604,9 @@ export type Database = {
           status?: Database["public"]["Enums"]["solicitation_status"]
           submitted_at?: string | null
           title: string
+          tracking_code?: string | null
           updated_at?: string
+          winning_supplier_id?: string | null
         }
         Update: {
           approved_manager_at?: string | null
@@ -498,11 +623,13 @@ export type Database = {
           estimated_total?: number
           final_total?: number | null
           id?: string
+          invoice_number?: string | null
           justification?: string | null
           needed_by?: string | null
           number?: string
           paid_at?: string | null
           paid_by?: string | null
+          payment_method?: string | null
           priority?: Database["public"]["Enums"]["solicitation_priority"]
           rejected_at?: string | null
           rejected_by?: string | null
@@ -511,7 +638,9 @@ export type Database = {
           status?: Database["public"]["Enums"]["solicitation_status"]
           submitted_at?: string | null
           title?: string
+          tracking_code?: string | null
           updated_at?: string
+          winning_supplier_id?: string | null
         }
         Relationships: [
           {
@@ -533,6 +662,13 @@ export type Database = {
             columns: ["destination_id"]
             isOneToOne: false
             referencedRelation: "destinations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "solicitations_winning_supplier_id_fkey"
+            columns: ["winning_supplier_id"]
+            isOneToOne: false
+            referencedRelation: "suppliers"
             referencedColumns: ["id"]
           },
         ]
@@ -621,6 +757,31 @@ export type Database = {
         }
         Returns: boolean
       }
+      set_winning_quotation: {
+        Args: { _quotation_id: string }
+        Returns: {
+          created_at: string
+          created_by: string
+          delivery_days: number | null
+          discount: number
+          id: string
+          is_winner: boolean
+          items_total: number
+          notes: string | null
+          payment_terms: string | null
+          shipping_cost: number
+          solicitation_id: string
+          supplier_id: string
+          total: number
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "quotations"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       solicitation_advance: {
         Args: { _comment?: string; _id: string }
         Returns: {
@@ -638,11 +799,13 @@ export type Database = {
           estimated_total: number
           final_total: number | null
           id: string
+          invoice_number: string | null
           justification: string | null
           needed_by: string | null
           number: string
           paid_at: string | null
           paid_by: string | null
+          payment_method: string | null
           priority: Database["public"]["Enums"]["solicitation_priority"]
           rejected_at: string | null
           rejected_by: string | null
@@ -651,7 +814,9 @@ export type Database = {
           status: Database["public"]["Enums"]["solicitation_status"]
           submitted_at: string | null
           title: string
+          tracking_code: string | null
           updated_at: string
+          winning_supplier_id: string | null
         }
         SetofOptions: {
           from: "*"
@@ -677,11 +842,13 @@ export type Database = {
           estimated_total: number
           final_total: number | null
           id: string
+          invoice_number: string | null
           justification: string | null
           needed_by: string | null
           number: string
           paid_at: string | null
           paid_by: string | null
+          payment_method: string | null
           priority: Database["public"]["Enums"]["solicitation_priority"]
           rejected_at: string | null
           rejected_by: string | null
@@ -690,7 +857,9 @@ export type Database = {
           status: Database["public"]["Enums"]["solicitation_status"]
           submitted_at: string | null
           title: string
+          tracking_code: string | null
           updated_at: string
+          winning_supplier_id: string | null
         }
         SetofOptions: {
           from: "*"
@@ -716,11 +885,13 @@ export type Database = {
           estimated_total: number
           final_total: number | null
           id: string
+          invoice_number: string | null
           justification: string | null
           needed_by: string | null
           number: string
           paid_at: string | null
           paid_by: string | null
+          payment_method: string | null
           priority: Database["public"]["Enums"]["solicitation_priority"]
           rejected_at: string | null
           rejected_by: string | null
@@ -729,7 +900,9 @@ export type Database = {
           status: Database["public"]["Enums"]["solicitation_status"]
           submitted_at: string | null
           title: string
+          tracking_code: string | null
           updated_at: string
+          winning_supplier_id: string | null
         }
         SetofOptions: {
           from: "*"
@@ -755,11 +928,13 @@ export type Database = {
           estimated_total: number
           final_total: number | null
           id: string
+          invoice_number: string | null
           justification: string | null
           needed_by: string | null
           number: string
           paid_at: string | null
           paid_by: string | null
+          payment_method: string | null
           priority: Database["public"]["Enums"]["solicitation_priority"]
           rejected_at: string | null
           rejected_by: string | null
@@ -768,7 +943,9 @@ export type Database = {
           status: Database["public"]["Enums"]["solicitation_status"]
           submitted_at: string | null
           title: string
+          tracking_code: string | null
           updated_at: string
+          winning_supplier_id: string | null
         }
         SetofOptions: {
           from: "*"

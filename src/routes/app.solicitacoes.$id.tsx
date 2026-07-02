@@ -49,6 +49,9 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { cn } from "@/lib/utils";
+import { AttachmentsSection } from "@/components/solicitation/attachments-section";
+import { QuotationsSection } from "@/components/solicitation/quotations-section";
+import { PaymentSection } from "@/components/solicitation/payment-section";
 
 export const Route = createFileRoute("/app/solicitacoes/$id")({
   head: () => ({ meta: [{ title: "Solicitação — Solicita" }] }),
@@ -328,6 +331,10 @@ function SolicitacaoDetail() {
               </div>
             </div>
           </Card>
+
+          <QuotationsSection solicitationId={s.id} items={itemsQ.data ?? []} />
+          <PaymentSection solicitation={s} />
+          <AttachmentsSection solicitationId={s.id} />
         </div>
 
         {/* Timeline */}
