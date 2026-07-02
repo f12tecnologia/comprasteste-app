@@ -150,3 +150,12 @@
     letter-spacing: -0.015em;
   }
 }
+
+@media print {
+  aside, header, .no-print { display: none !important; }
+  main { overflow: visible !important; }
+  body { background: white !important; color: black !important; }
+  .print-container { padding: 0 !important; max-width: 100% !important; }
+  .card, [class*="rounded-"] { box-shadow: none !important; border-color: #ddd !important; }
+  a { color: black !important; text-decoration: none !important; }
+}
