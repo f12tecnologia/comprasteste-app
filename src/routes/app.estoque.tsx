@@ -445,11 +445,12 @@ function LoanDialog({ item, onClose, onDone }: { item: StockItem | null; onClose
     mutationFn: async () => {
       if (!item) return;
       if (!borrowerId) throw new Error("Selecione o colaborador");
+      if (!due) throw new Error("Informe a data de devolução prevista");
       const { error } = await supabase.rpc("create_tool_loan", {
         _stock_item_id: item.id,
         _borrower_id: borrowerId,
         _quantity: qty,
-        _due_at: due ? new Date(due).toISOString() : undefined,
+        _due_at: new Date(due).toISOString(),
         _notes: notes || undefined,
       });
       if (error) throw error;
@@ -482,8 +483,8 @@ function LoanDialog({ item, onClose, onDone }: { item: StockItem | null; onClose
               <Input type="number" step="0.001" min={0.001} value={qty} onChange={(e) => setQty(Number(e.target.value))} />
             </div>
             <div className="space-y-2">
-              <Label>Devolver até</Label>
-              <Input type="datetime-local" value={due} onChange={(e) => setDue(e.target.value)} />
+              <Label>Devolver até *</Label>
+              <Input type="datetime-local" required value={due} onChange={(e) => setDue(e.target.value)} />
             </div>
           </div>
           <div className="space-y-2">
