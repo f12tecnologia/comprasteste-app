@@ -129,7 +129,7 @@ function SolicitacaoDetail() {
   });
   const advance = useMutation({
     mutationFn: async (c?: string) => {
-      const { error } = await supabase.rpc("solicitation_advance", { _id: id, _comment: c ?? null });
+      const { error } = await supabase.rpc("solicitation_advance", { _id: id, _comment: c });
       if (error) throw error;
     },
     onSuccess: () => { toast.success("Avançado"); invalidate(); },
@@ -145,7 +145,7 @@ function SolicitacaoDetail() {
   });
   const cancel = useMutation({
     mutationFn: async () => {
-      const { error } = await supabase.rpc("solicitation_cancel", { _id: id, _reason: null });
+      const { error } = await supabase.rpc("solicitation_cancel", { _id: id });
       if (error) throw error;
     },
     onSuccess: () => { toast.success("Cancelado"); setCancelOpen(false); invalidate(); },

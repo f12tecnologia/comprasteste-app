@@ -19,6 +19,7 @@ import { Route as AppEstoqueRouteImport } from './routes/app.estoque'
 import { Route as AppComprasRouteImport } from './routes/app.compras'
 import { Route as AppAprovacoesRouteImport } from './routes/app.aprovacoes'
 import { Route as AppSolicitacoesNovaRouteImport } from './routes/app.solicitacoes.nova'
+import { Route as AppSolicitacoesIdRouteImport } from './routes/app.solicitacoes.$id'
 import { Route as AppAdminUsuariosRouteImport } from './routes/app.admin.usuarios'
 import { Route as AppAdminItensRouteImport } from './routes/app.admin.itens'
 import { Route as AppAdminFornecedoresRouteImport } from './routes/app.admin.fornecedores'
@@ -76,6 +77,11 @@ const AppAprovacoesRoute = AppAprovacoesRouteImport.update({
 const AppSolicitacoesNovaRoute = AppSolicitacoesNovaRouteImport.update({
   id: '/nova',
   path: '/nova',
+  getParentRoute: () => AppSolicitacoesRoute,
+} as any)
+const AppSolicitacoesIdRoute = AppSolicitacoesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
   getParentRoute: () => AppSolicitacoesRoute,
 } as any)
 const AppAdminUsuariosRoute = AppAdminUsuariosRouteImport.update({
@@ -137,6 +143,7 @@ export interface FileRoutesByFullPath {
   '/app/admin/fornecedores': typeof AppAdminFornecedoresRoute
   '/app/admin/itens': typeof AppAdminItensRoute
   '/app/admin/usuarios': typeof AppAdminUsuariosRoute
+  '/app/solicitacoes/$id': typeof AppSolicitacoesIdRoute
   '/app/solicitacoes/nova': typeof AppSolicitacoesNovaRoute
 }
 export interface FileRoutesByTo {
@@ -156,6 +163,7 @@ export interface FileRoutesByTo {
   '/app/admin/fornecedores': typeof AppAdminFornecedoresRoute
   '/app/admin/itens': typeof AppAdminItensRoute
   '/app/admin/usuarios': typeof AppAdminUsuariosRoute
+  '/app/solicitacoes/$id': typeof AppSolicitacoesIdRoute
   '/app/solicitacoes/nova': typeof AppSolicitacoesNovaRoute
 }
 export interface FileRoutesById {
@@ -177,6 +185,7 @@ export interface FileRoutesById {
   '/app/admin/fornecedores': typeof AppAdminFornecedoresRoute
   '/app/admin/itens': typeof AppAdminItensRoute
   '/app/admin/usuarios': typeof AppAdminUsuariosRoute
+  '/app/solicitacoes/$id': typeof AppSolicitacoesIdRoute
   '/app/solicitacoes/nova': typeof AppSolicitacoesNovaRoute
 }
 export interface FileRouteTypes {
@@ -199,6 +208,7 @@ export interface FileRouteTypes {
     | '/app/admin/fornecedores'
     | '/app/admin/itens'
     | '/app/admin/usuarios'
+    | '/app/solicitacoes/$id'
     | '/app/solicitacoes/nova'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -218,6 +228,7 @@ export interface FileRouteTypes {
     | '/app/admin/fornecedores'
     | '/app/admin/itens'
     | '/app/admin/usuarios'
+    | '/app/solicitacoes/$id'
     | '/app/solicitacoes/nova'
   id:
     | '__root__'
@@ -238,6 +249,7 @@ export interface FileRouteTypes {
     | '/app/admin/fornecedores'
     | '/app/admin/itens'
     | '/app/admin/usuarios'
+    | '/app/solicitacoes/$id'
     | '/app/solicitacoes/nova'
   fileRoutesById: FileRoutesById
 }
@@ -319,6 +331,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSolicitacoesNovaRouteImport
       parentRoute: typeof AppSolicitacoesRoute
     }
+    '/app/solicitacoes/$id': {
+      id: '/app/solicitacoes/$id'
+      path: '/$id'
+      fullPath: '/app/solicitacoes/$id'
+      preLoaderRoute: typeof AppSolicitacoesIdRouteImport
+      parentRoute: typeof AppSolicitacoesRoute
+    }
     '/app/admin/usuarios': {
       id: '/app/admin/usuarios'
       path: '/admin/usuarios'
@@ -379,10 +398,12 @@ declare module '@tanstack/react-router' {
 }
 
 interface AppSolicitacoesRouteChildren {
+  AppSolicitacoesIdRoute: typeof AppSolicitacoesIdRoute
   AppSolicitacoesNovaRoute: typeof AppSolicitacoesNovaRoute
 }
 
 const AppSolicitacoesRouteChildren: AppSolicitacoesRouteChildren = {
+  AppSolicitacoesIdRoute: AppSolicitacoesIdRoute,
   AppSolicitacoesNovaRoute: AppSolicitacoesNovaRoute,
 }
 
