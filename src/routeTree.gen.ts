@@ -18,7 +18,10 @@ import { Route as AppFinanceiroRouteImport } from './routes/app.financeiro'
 import { Route as AppEstoqueRouteImport } from './routes/app.estoque'
 import { Route as AppComprasRouteImport } from './routes/app.compras'
 import { Route as AppAprovacoesRouteImport } from './routes/app.aprovacoes'
+import { Route as AppAdminDestinosRouteImport } from './routes/app.admin.destinos'
+import { Route as AppAdminDepartamentosRouteImport } from './routes/app.admin.departamentos'
 import { Route as AppAdminConfigRouteImport } from './routes/app.admin.config'
+import { Route as AppAdminCategoriasRouteImport } from './routes/app.admin.categorias'
 
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
@@ -65,9 +68,24 @@ const AppAprovacoesRoute = AppAprovacoesRouteImport.update({
   path: '/aprovacoes',
   getParentRoute: () => AppRoute,
 } as any)
+const AppAdminDestinosRoute = AppAdminDestinosRouteImport.update({
+  id: '/admin/destinos',
+  path: '/admin/destinos',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAdminDepartamentosRoute = AppAdminDepartamentosRouteImport.update({
+  id: '/admin/departamentos',
+  path: '/admin/departamentos',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppAdminConfigRoute = AppAdminConfigRouteImport.update({
   id: '/admin/config',
   path: '/admin/config',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAdminCategoriasRoute = AppAdminCategoriasRouteImport.update({
+  id: '/admin/categorias',
+  path: '/admin/categorias',
   getParentRoute: () => AppRoute,
 } as any)
 
@@ -81,7 +99,10 @@ export interface FileRoutesByFullPath {
   '/app/financeiro': typeof AppFinanceiroRoute
   '/app/solicitacoes': typeof AppSolicitacoesRoute
   '/app/': typeof AppIndexRoute
+  '/app/admin/categorias': typeof AppAdminCategoriasRoute
   '/app/admin/config': typeof AppAdminConfigRoute
+  '/app/admin/departamentos': typeof AppAdminDepartamentosRoute
+  '/app/admin/destinos': typeof AppAdminDestinosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -92,7 +113,10 @@ export interface FileRoutesByTo {
   '/app/financeiro': typeof AppFinanceiroRoute
   '/app/solicitacoes': typeof AppSolicitacoesRoute
   '/app': typeof AppIndexRoute
+  '/app/admin/categorias': typeof AppAdminCategoriasRoute
   '/app/admin/config': typeof AppAdminConfigRoute
+  '/app/admin/departamentos': typeof AppAdminDepartamentosRoute
+  '/app/admin/destinos': typeof AppAdminDestinosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -105,7 +129,10 @@ export interface FileRoutesById {
   '/app/financeiro': typeof AppFinanceiroRoute
   '/app/solicitacoes': typeof AppSolicitacoesRoute
   '/app/': typeof AppIndexRoute
+  '/app/admin/categorias': typeof AppAdminCategoriasRoute
   '/app/admin/config': typeof AppAdminConfigRoute
+  '/app/admin/departamentos': typeof AppAdminDepartamentosRoute
+  '/app/admin/destinos': typeof AppAdminDestinosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -119,7 +146,10 @@ export interface FileRouteTypes {
     | '/app/financeiro'
     | '/app/solicitacoes'
     | '/app/'
+    | '/app/admin/categorias'
     | '/app/admin/config'
+    | '/app/admin/departamentos'
+    | '/app/admin/destinos'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -130,7 +160,10 @@ export interface FileRouteTypes {
     | '/app/financeiro'
     | '/app/solicitacoes'
     | '/app'
+    | '/app/admin/categorias'
     | '/app/admin/config'
+    | '/app/admin/departamentos'
+    | '/app/admin/destinos'
   id:
     | '__root__'
     | '/'
@@ -142,7 +175,10 @@ export interface FileRouteTypes {
     | '/app/financeiro'
     | '/app/solicitacoes'
     | '/app/'
+    | '/app/admin/categorias'
     | '/app/admin/config'
+    | '/app/admin/departamentos'
+    | '/app/admin/destinos'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -216,11 +252,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAprovacoesRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/admin/destinos': {
+      id: '/app/admin/destinos'
+      path: '/admin/destinos'
+      fullPath: '/app/admin/destinos'
+      preLoaderRoute: typeof AppAdminDestinosRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/admin/departamentos': {
+      id: '/app/admin/departamentos'
+      path: '/admin/departamentos'
+      fullPath: '/app/admin/departamentos'
+      preLoaderRoute: typeof AppAdminDepartamentosRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/admin/config': {
       id: '/app/admin/config'
       path: '/admin/config'
       fullPath: '/app/admin/config'
       preLoaderRoute: typeof AppAdminConfigRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/admin/categorias': {
+      id: '/app/admin/categorias'
+      path: '/admin/categorias'
+      fullPath: '/app/admin/categorias'
+      preLoaderRoute: typeof AppAdminCategoriasRouteImport
       parentRoute: typeof AppRoute
     }
   }
@@ -233,7 +290,10 @@ interface AppRouteChildren {
   AppFinanceiroRoute: typeof AppFinanceiroRoute
   AppSolicitacoesRoute: typeof AppSolicitacoesRoute
   AppIndexRoute: typeof AppIndexRoute
+  AppAdminCategoriasRoute: typeof AppAdminCategoriasRoute
   AppAdminConfigRoute: typeof AppAdminConfigRoute
+  AppAdminDepartamentosRoute: typeof AppAdminDepartamentosRoute
+  AppAdminDestinosRoute: typeof AppAdminDestinosRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -243,7 +303,10 @@ const AppRouteChildren: AppRouteChildren = {
   AppFinanceiroRoute: AppFinanceiroRoute,
   AppSolicitacoesRoute: AppSolicitacoesRoute,
   AppIndexRoute: AppIndexRoute,
+  AppAdminCategoriasRoute: AppAdminCategoriasRoute,
   AppAdminConfigRoute: AppAdminConfigRoute,
+  AppAdminDepartamentosRoute: AppAdminDepartamentosRoute,
+  AppAdminDestinosRoute: AppAdminDestinosRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
