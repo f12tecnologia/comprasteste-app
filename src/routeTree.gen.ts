@@ -14,6 +14,7 @@ import { Route as AppRouteImport } from './routes/app'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppSolicitacoesRouteImport } from './routes/app.solicitacoes'
+import { Route as AppRelatoriosRouteImport } from './routes/app.relatorios'
 import { Route as AppPerfilRouteImport } from './routes/app.perfil'
 import { Route as AppFinanceiroRouteImport } from './routes/app.financeiro'
 import { Route as AppEstoqueRouteImport } from './routes/app.estoque'
@@ -53,6 +54,11 @@ const AppIndexRoute = AppIndexRouteImport.update({
 const AppSolicitacoesRoute = AppSolicitacoesRouteImport.update({
   id: '/solicitacoes',
   path: '/solicitacoes',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRelatoriosRoute = AppRelatoriosRouteImport.update({
+  id: '/relatorios',
+  path: '/relatorios',
   getParentRoute: () => AppRoute,
 } as any)
 const AppPerfilRoute = AppPerfilRouteImport.update({
@@ -140,6 +146,7 @@ export interface FileRoutesByFullPath {
   '/app/estoque': typeof AppEstoqueRoute
   '/app/financeiro': typeof AppFinanceiroRoute
   '/app/perfil': typeof AppPerfilRoute
+  '/app/relatorios': typeof AppRelatoriosRoute
   '/app/solicitacoes': typeof AppSolicitacoesRouteWithChildren
   '/app/': typeof AppIndexRoute
   '/app/admin/categorias': typeof AppAdminCategoriasRoute
@@ -161,6 +168,7 @@ export interface FileRoutesByTo {
   '/app/estoque': typeof AppEstoqueRoute
   '/app/financeiro': typeof AppFinanceiroRoute
   '/app/perfil': typeof AppPerfilRoute
+  '/app/relatorios': typeof AppRelatoriosRoute
   '/app/solicitacoes': typeof AppSolicitacoesRouteWithChildren
   '/app': typeof AppIndexRoute
   '/app/admin/categorias': typeof AppAdminCategoriasRoute
@@ -184,6 +192,7 @@ export interface FileRoutesById {
   '/app/estoque': typeof AppEstoqueRoute
   '/app/financeiro': typeof AppFinanceiroRoute
   '/app/perfil': typeof AppPerfilRoute
+  '/app/relatorios': typeof AppRelatoriosRoute
   '/app/solicitacoes': typeof AppSolicitacoesRouteWithChildren
   '/app/': typeof AppIndexRoute
   '/app/admin/categorias': typeof AppAdminCategoriasRoute
@@ -208,6 +217,7 @@ export interface FileRouteTypes {
     | '/app/estoque'
     | '/app/financeiro'
     | '/app/perfil'
+    | '/app/relatorios'
     | '/app/solicitacoes'
     | '/app/'
     | '/app/admin/categorias'
@@ -229,6 +239,7 @@ export interface FileRouteTypes {
     | '/app/estoque'
     | '/app/financeiro'
     | '/app/perfil'
+    | '/app/relatorios'
     | '/app/solicitacoes'
     | '/app'
     | '/app/admin/categorias'
@@ -251,6 +262,7 @@ export interface FileRouteTypes {
     | '/app/estoque'
     | '/app/financeiro'
     | '/app/perfil'
+    | '/app/relatorios'
     | '/app/solicitacoes'
     | '/app/'
     | '/app/admin/categorias'
@@ -306,6 +318,13 @@ declare module '@tanstack/react-router' {
       path: '/solicitacoes'
       fullPath: '/app/solicitacoes'
       preLoaderRoute: typeof AppSolicitacoesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/relatorios': {
+      id: '/app/relatorios'
+      path: '/relatorios'
+      fullPath: '/app/relatorios'
+      preLoaderRoute: typeof AppRelatoriosRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/perfil': {
@@ -436,6 +455,7 @@ interface AppRouteChildren {
   AppEstoqueRoute: typeof AppEstoqueRoute
   AppFinanceiroRoute: typeof AppFinanceiroRoute
   AppPerfilRoute: typeof AppPerfilRoute
+  AppRelatoriosRoute: typeof AppRelatoriosRoute
   AppSolicitacoesRoute: typeof AppSolicitacoesRouteWithChildren
   AppIndexRoute: typeof AppIndexRoute
   AppAdminCategoriasRoute: typeof AppAdminCategoriasRoute
@@ -454,6 +474,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppEstoqueRoute: AppEstoqueRoute,
   AppFinanceiroRoute: AppFinanceiroRoute,
   AppPerfilRoute: AppPerfilRoute,
+  AppRelatoriosRoute: AppRelatoriosRoute,
   AppSolicitacoesRoute: AppSolicitacoesRouteWithChildren,
   AppIndexRoute: AppIndexRoute,
   AppAdminCategoriasRoute: AppAdminCategoriasRoute,
