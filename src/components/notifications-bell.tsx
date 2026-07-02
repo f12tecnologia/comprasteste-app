@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Bell, Check, CheckCheck, Trash2 } from "lucide-react";
-import { Link } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -40,6 +40,7 @@ export function NotificationsBell() {
   const auth = useAuth();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
 
   const { data } = useQuery({
     queryKey: ["notifications", auth.user?.id],
@@ -156,16 +157,17 @@ export function NotificationsBell() {
                 >
                   <div className="flex-1 space-y-0.5">
                     {n.link ? (
-                      <Link
-                        to={n.link}
+                      <button
+                        type="button"
                         onClick={() => {
                           if (!n.read_at) markRead.mutate(n.id);
                           setOpen(false);
+                          navigate({ to: n.link! });
                         }}
-                        className="block font-medium hover:underline"
+                        className="block text-left font-medium hover:underline"
                       >
                         {n.title}
-                      </Link>
+                      </button>
                     ) : (
                       <div className="font-medium">{n.title}</div>
                     )}
