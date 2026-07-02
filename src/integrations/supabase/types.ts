@@ -190,6 +190,39 @@ export type Database = {
           },
         ]
       }
+      notifications: {
+        Row: {
+          created_at: string
+          id: string
+          link: string | null
+          message: string | null
+          read_at: string | null
+          title: string
+          type: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          link?: string | null
+          message?: string | null
+          read_at?: string | null
+          title: string
+          type?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          link?: string | null
+          message?: string | null
+          read_at?: string | null
+          title?: string
+          type?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -673,6 +706,113 @@ export type Database = {
           },
         ]
       }
+      stock_items: {
+        Row: {
+          category_id: string | null
+          created_at: string
+          id: string
+          is_active: boolean
+          is_tool: boolean
+          item_id: string | null
+          location: string | null
+          min_quantity: number
+          name: string
+          notes: string | null
+          quantity: number
+          sku: string | null
+          unit: string
+          updated_at: string
+        }
+        Insert: {
+          category_id?: string | null
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          is_tool?: boolean
+          item_id?: string | null
+          location?: string | null
+          min_quantity?: number
+          name: string
+          notes?: string | null
+          quantity?: number
+          sku?: string | null
+          unit?: string
+          updated_at?: string
+        }
+        Update: {
+          category_id?: string | null
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          is_tool?: boolean
+          item_id?: string | null
+          location?: string | null
+          min_quantity?: number
+          name?: string
+          notes?: string | null
+          quantity?: number
+          sku?: string | null
+          unit?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stock_items_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_items_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      stock_movements: {
+        Row: {
+          actor_id: string | null
+          created_at: string
+          id: string
+          loan_id: string | null
+          notes: string | null
+          quantity: number
+          stock_item_id: string
+          type: Database["public"]["Enums"]["stock_movement_type"]
+        }
+        Insert: {
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          loan_id?: string | null
+          notes?: string | null
+          quantity: number
+          stock_item_id: string
+          type: Database["public"]["Enums"]["stock_movement_type"]
+        }
+        Update: {
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          loan_id?: string | null
+          notes?: string | null
+          quantity?: number
+          stock_item_id?: string
+          type?: Database["public"]["Enums"]["stock_movement_type"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stock_movements_stock_item_id_fkey"
+            columns: ["stock_item_id"]
+            isOneToOne: false
+            referencedRelation: "stock_items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       suppliers: {
         Row: {
           address: string | null
@@ -712,6 +852,69 @@ export type Database = {
         }
         Relationships: []
       }
+      tool_loans: {
+        Row: {
+          borrowed_at: string
+          borrowed_by: string | null
+          borrower_id: string
+          created_at: string
+          due_at: string | null
+          id: string
+          notes: string | null
+          quantity: number
+          returned_at: string | null
+          returned_by: string | null
+          status: Database["public"]["Enums"]["tool_loan_status"]
+          stock_item_id: string
+          updated_at: string
+        }
+        Insert: {
+          borrowed_at?: string
+          borrowed_by?: string | null
+          borrower_id: string
+          created_at?: string
+          due_at?: string | null
+          id?: string
+          notes?: string | null
+          quantity?: number
+          returned_at?: string | null
+          returned_by?: string | null
+          status?: Database["public"]["Enums"]["tool_loan_status"]
+          stock_item_id: string
+          updated_at?: string
+        }
+        Update: {
+          borrowed_at?: string
+          borrowed_by?: string | null
+          borrower_id?: string
+          created_at?: string
+          due_at?: string | null
+          id?: string
+          notes?: string | null
+          quantity?: number
+          returned_at?: string | null
+          returned_by?: string | null
+          status?: Database["public"]["Enums"]["tool_loan_status"]
+          stock_item_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tool_loans_borrower_id_fkey"
+            columns: ["borrower_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tool_loans_stock_item_id_fkey"
+            columns: ["stock_item_id"]
+            isOneToOne: false
+            referencedRelation: "stock_items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -745,6 +948,60 @@ export type Database = {
         Args: { _requester_id: string; _user_id: string }
         Returns: boolean
       }
+      create_stock_movement: {
+        Args: {
+          _notes?: string
+          _quantity: number
+          _stock_item_id: string
+          _type: Database["public"]["Enums"]["stock_movement_type"]
+        }
+        Returns: {
+          actor_id: string | null
+          created_at: string
+          id: string
+          loan_id: string | null
+          notes: string | null
+          quantity: number
+          stock_item_id: string
+          type: Database["public"]["Enums"]["stock_movement_type"]
+        }
+        SetofOptions: {
+          from: "*"
+          to: "stock_movements"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      create_tool_loan: {
+        Args: {
+          _borrower_id: string
+          _due_at: string
+          _notes?: string
+          _quantity: number
+          _stock_item_id: string
+        }
+        Returns: {
+          borrowed_at: string
+          borrowed_by: string | null
+          borrower_id: string
+          created_at: string
+          due_at: string | null
+          id: string
+          notes: string | null
+          quantity: number
+          returned_at: string | null
+          returned_by: string | null
+          status: Database["public"]["Enums"]["tool_loan_status"]
+          stock_item_id: string
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "tool_loans"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       generate_solicitation_number: { Args: never; Returns: string }
       get_my_roles: {
         Args: never
@@ -756,6 +1013,30 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      return_tool_loan: {
+        Args: { _loan_id: string; _notes?: string }
+        Returns: {
+          borrowed_at: string
+          borrowed_by: string | null
+          borrower_id: string
+          created_at: string
+          due_at: string | null
+          id: string
+          notes: string | null
+          quantity: number
+          returned_at: string | null
+          returned_by: string | null
+          status: Database["public"]["Enums"]["tool_loan_status"]
+          stock_item_id: string
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "tool_loans"
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
       set_winning_quotation: {
         Args: { _quotation_id: string }
@@ -975,6 +1256,13 @@ export type Database = {
         | "concluido"
         | "rejeitado"
         | "cancelado"
+      stock_movement_type:
+        | "entrada"
+        | "saida"
+        | "ajuste"
+        | "emprestimo"
+        | "devolucao"
+      tool_loan_status: "ativo" | "devolvido" | "atrasado"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -1123,6 +1411,14 @@ export const Constants = {
         "rejeitado",
         "cancelado",
       ],
+      stock_movement_type: [
+        "entrada",
+        "saida",
+        "ajuste",
+        "emprestimo",
+        "devolucao",
+      ],
+      tool_loan_status: ["ativo", "devolvido", "atrasado"],
     },
   },
 } as const
