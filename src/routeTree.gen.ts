@@ -15,6 +15,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppSolicitacoesRouteImport } from './routes/app.solicitacoes'
 import { Route as AppEstoqueRouteImport } from './routes/app.estoque'
+import { Route as AppComprasRouteImport } from './routes/app.compras'
 import { Route as AppAprovacoesRouteImport } from './routes/app.aprovacoes'
 import { Route as AppSolicitacoesNovaRouteImport } from './routes/app.solicitacoes.nova'
 import { Route as AppSolicitacoesIdRouteImport } from './routes/app.solicitacoes.$id'
@@ -55,6 +56,11 @@ const AppSolicitacoesRoute = AppSolicitacoesRouteImport.update({
 const AppEstoqueRoute = AppEstoqueRouteImport.update({
   id: '/estoque',
   path: '/estoque',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppComprasRoute = AppComprasRouteImport.update({
+  id: '/compras',
+  path: '/compras',
   getParentRoute: () => AppRoute,
 } as any)
 const AppAprovacoesRoute = AppAprovacoesRouteImport.update({
@@ -118,6 +124,7 @@ export interface FileRoutesByFullPath {
   '/app': typeof AppRouteWithChildren
   '/auth': typeof AuthRoute
   '/app/aprovacoes': typeof AppAprovacoesRoute
+  '/app/compras': typeof AppComprasRoute
   '/app/estoque': typeof AppEstoqueRoute
   '/app/solicitacoes': typeof AppSolicitacoesRouteWithChildren
   '/app/': typeof AppIndexRoute
@@ -136,6 +143,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/app/aprovacoes': typeof AppAprovacoesRoute
+  '/app/compras': typeof AppComprasRoute
   '/app/estoque': typeof AppEstoqueRoute
   '/app/solicitacoes': typeof AppSolicitacoesRouteWithChildren
   '/app': typeof AppIndexRoute
@@ -156,6 +164,7 @@ export interface FileRoutesById {
   '/app': typeof AppRouteWithChildren
   '/auth': typeof AuthRoute
   '/app/aprovacoes': typeof AppAprovacoesRoute
+  '/app/compras': typeof AppComprasRoute
   '/app/estoque': typeof AppEstoqueRoute
   '/app/solicitacoes': typeof AppSolicitacoesRouteWithChildren
   '/app/': typeof AppIndexRoute
@@ -177,6 +186,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/auth'
     | '/app/aprovacoes'
+    | '/app/compras'
     | '/app/estoque'
     | '/app/solicitacoes'
     | '/app/'
@@ -195,6 +205,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/app/aprovacoes'
+    | '/app/compras'
     | '/app/estoque'
     | '/app/solicitacoes'
     | '/app'
@@ -214,6 +225,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/auth'
     | '/app/aprovacoes'
+    | '/app/compras'
     | '/app/estoque'
     | '/app/solicitacoes'
     | '/app/'
@@ -277,6 +289,13 @@ declare module '@tanstack/react-router' {
       path: '/estoque'
       fullPath: '/app/estoque'
       preLoaderRoute: typeof AppEstoqueRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/compras': {
+      id: '/app/compras'
+      path: '/compras'
+      fullPath: '/app/compras'
+      preLoaderRoute: typeof AppComprasRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/aprovacoes': {
@@ -375,6 +394,7 @@ const AppSolicitacoesRouteWithChildren = AppSolicitacoesRoute._addFileChildren(
 
 interface AppRouteChildren {
   AppAprovacoesRoute: typeof AppAprovacoesRoute
+  AppComprasRoute: typeof AppComprasRoute
   AppEstoqueRoute: typeof AppEstoqueRoute
   AppSolicitacoesRoute: typeof AppSolicitacoesRouteWithChildren
   AppIndexRoute: typeof AppIndexRoute
@@ -390,6 +410,7 @@ interface AppRouteChildren {
 
 const AppRouteChildren: AppRouteChildren = {
   AppAprovacoesRoute: AppAprovacoesRoute,
+  AppComprasRoute: AppComprasRoute,
   AppEstoqueRoute: AppEstoqueRoute,
   AppSolicitacoesRoute: AppSolicitacoesRouteWithChildren,
   AppIndexRoute: AppIndexRoute,
