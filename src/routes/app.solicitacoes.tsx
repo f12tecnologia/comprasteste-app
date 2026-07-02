@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Plus, FileText, Search } from "lucide-react";
+import { Plus, FileText, Search, Download } from "lucide-react";
 import { useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth-context";
@@ -26,6 +26,7 @@ import {
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { downloadCSV } from "@/lib/export-csv";
 
 export const Route = createFileRoute("/app/solicitacoes")({
   head: () => ({ meta: [{ title: "Minhas Solicitações — Solicita" }] }),
@@ -86,6 +87,25 @@ function SolicitacoesPage() {
           <Link to="/app/solicitacoes/nova">
             <Plus className="mr-2 h-4 w-4" /> Nova solicitação
           </Link>
+        </Button>
+        <Button
+          variant="outline"
+          onClick={() =>
+            downloadCSV(
+              `solicitacoes-${new Date().toISOString().slice(0, 10)}.csv`,
+              rows.map((r) => ({
+                numero: r.number,
+                titulo: r.title,
+                status: STATUS_LABEL[r.status],
+                prioridade: PRIORITY_LABEL[r.priority],
+                total: r.estimated_total,
+                criada_em: r.created_at,
+              })),
+            )
+          }
+          disabled={rows.length === 0}
+        >
+          <Download className="mr-2 h-4 w-4" /> Exportar CSV
         </Button>
       </div>
 
