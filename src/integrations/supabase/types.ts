@@ -14,6 +14,39 @@ export type Database = {
   }
   public: {
     Tables: {
+      app_settings: {
+        Row: {
+          approval_deadline_days: number
+          company_name: string
+          currency: string
+          id: boolean
+          logo_url: string | null
+          print_footer: string | null
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          approval_deadline_days?: number
+          company_name?: string
+          currency?: string
+          id?: boolean
+          logo_url?: string | null
+          print_footer?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          approval_deadline_days?: number
+          company_name?: string
+          currency?: string
+          id?: boolean
+          logo_url?: string | null
+          print_footer?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
       categories: {
         Row: {
           created_at: string
@@ -232,6 +265,7 @@ export type Database = {
           full_name: string
           id: string
           is_active: boolean
+          notifications_enabled: boolean
           updated_at: string
         }
         Insert: {
@@ -242,6 +276,7 @@ export type Database = {
           full_name?: string
           id: string
           is_active?: boolean
+          notifications_enabled?: boolean
           updated_at?: string
         }
         Update: {
@@ -252,6 +287,7 @@ export type Database = {
           full_name?: string
           id?: string
           is_active?: boolean
+          notifications_enabled?: boolean
           updated_at?: string
         }
         Relationships: [
@@ -1013,6 +1049,15 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      report_summary: {
+        Args: {
+          _category?: string
+          _department?: string
+          _from?: string
+          _to?: string
+        }
+        Returns: Json
       }
       return_tool_loan: {
         Args: { _loan_id: string; _notes?: string }
