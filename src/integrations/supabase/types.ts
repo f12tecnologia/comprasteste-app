@@ -47,6 +47,45 @@ export type Database = {
         }
         Relationships: []
       }
+      approval_delegations: {
+        Row: {
+          active: boolean
+          created_at: string
+          delegate_id: string
+          delegator_id: string
+          ends_at: string
+          id: string
+          note: string | null
+          role: Database["public"]["Enums"]["app_role"]
+          starts_at: string
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          delegate_id: string
+          delegator_id: string
+          ends_at: string
+          id?: string
+          note?: string | null
+          role: Database["public"]["Enums"]["app_role"]
+          starts_at?: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          delegate_id?: string
+          delegator_id?: string
+          ends_at?: string
+          id?: string
+          note?: string | null
+          role?: Database["public"]["Enums"]["app_role"]
+          starts_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       categories: {
         Row: {
           created_at: string
@@ -1039,6 +1078,14 @@ export type Database = {
         }
       }
       generate_solicitation_number: { Args: never; Returns: string }
+      get_my_active_delegated_roles: {
+        Args: never
+        Returns: {
+          delegator_id: string
+          ends_at: string
+          role: Database["public"]["Enums"]["app_role"]
+        }[]
+      }
       get_my_roles: {
         Args: never
         Returns: Database["public"]["Enums"]["app_role"][]
