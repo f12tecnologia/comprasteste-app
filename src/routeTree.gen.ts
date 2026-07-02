@@ -9,38 +9,248 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AppRouteImport } from './routes/app'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppIndexRouteImport } from './routes/app.index'
+import { Route as AppSolicitacoesRouteImport } from './routes/app.solicitacoes'
+import { Route as AppFinanceiroRouteImport } from './routes/app.financeiro'
+import { Route as AppEstoqueRouteImport } from './routes/app.estoque'
+import { Route as AppComprasRouteImport } from './routes/app.compras'
+import { Route as AppAprovacoesRouteImport } from './routes/app.aprovacoes'
+import { Route as AppAdminUsuariosRouteImport } from './routes/app.admin.usuarios'
+import { Route as AppAdminItensRouteImport } from './routes/app.admin.itens'
+import { Route as AppAdminFornecedoresRouteImport } from './routes/app.admin.fornecedores'
+import { Route as AppAdminEmpresasRouteImport } from './routes/app.admin.empresas'
+import { Route as AppAdminDestinosRouteImport } from './routes/app.admin.destinos'
+import { Route as AppAdminDepartamentosRouteImport } from './routes/app.admin.departamentos'
+import { Route as AppAdminConfigRouteImport } from './routes/app.admin.config'
+import { Route as AppAdminCategoriasRouteImport } from './routes/app.admin.categorias'
 
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppIndexRoute = AppIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSolicitacoesRoute = AppSolicitacoesRouteImport.update({
+  id: '/solicitacoes',
+  path: '/solicitacoes',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppFinanceiroRoute = AppFinanceiroRouteImport.update({
+  id: '/financeiro',
+  path: '/financeiro',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppEstoqueRoute = AppEstoqueRouteImport.update({
+  id: '/estoque',
+  path: '/estoque',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppComprasRoute = AppComprasRouteImport.update({
+  id: '/compras',
+  path: '/compras',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAprovacoesRoute = AppAprovacoesRouteImport.update({
+  id: '/aprovacoes',
+  path: '/aprovacoes',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAdminUsuariosRoute = AppAdminUsuariosRouteImport.update({
+  id: '/admin/usuarios',
+  path: '/admin/usuarios',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAdminItensRoute = AppAdminItensRouteImport.update({
+  id: '/admin/itens',
+  path: '/admin/itens',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAdminFornecedoresRoute = AppAdminFornecedoresRouteImport.update({
+  id: '/admin/fornecedores',
+  path: '/admin/fornecedores',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAdminEmpresasRoute = AppAdminEmpresasRouteImport.update({
+  id: '/admin/empresas',
+  path: '/admin/empresas',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAdminDestinosRoute = AppAdminDestinosRouteImport.update({
+  id: '/admin/destinos',
+  path: '/admin/destinos',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAdminDepartamentosRoute = AppAdminDepartamentosRouteImport.update({
+  id: '/admin/departamentos',
+  path: '/admin/departamentos',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAdminConfigRoute = AppAdminConfigRouteImport.update({
+  id: '/admin/config',
+  path: '/admin/config',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAdminCategoriasRoute = AppAdminCategoriasRouteImport.update({
+  id: '/admin/categorias',
+  path: '/admin/categorias',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/app/aprovacoes': typeof AppAprovacoesRoute
+  '/app/compras': typeof AppComprasRoute
+  '/app/estoque': typeof AppEstoqueRoute
+  '/app/financeiro': typeof AppFinanceiroRoute
+  '/app/solicitacoes': typeof AppSolicitacoesRoute
+  '/app/': typeof AppIndexRoute
+  '/app/admin/categorias': typeof AppAdminCategoriasRoute
+  '/app/admin/config': typeof AppAdminConfigRoute
+  '/app/admin/departamentos': typeof AppAdminDepartamentosRoute
+  '/app/admin/destinos': typeof AppAdminDestinosRoute
+  '/app/admin/empresas': typeof AppAdminEmpresasRoute
+  '/app/admin/fornecedores': typeof AppAdminFornecedoresRoute
+  '/app/admin/itens': typeof AppAdminItensRoute
+  '/app/admin/usuarios': typeof AppAdminUsuariosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/app/aprovacoes': typeof AppAprovacoesRoute
+  '/app/compras': typeof AppComprasRoute
+  '/app/estoque': typeof AppEstoqueRoute
+  '/app/financeiro': typeof AppFinanceiroRoute
+  '/app/solicitacoes': typeof AppSolicitacoesRoute
+  '/app': typeof AppIndexRoute
+  '/app/admin/categorias': typeof AppAdminCategoriasRoute
+  '/app/admin/config': typeof AppAdminConfigRoute
+  '/app/admin/departamentos': typeof AppAdminDepartamentosRoute
+  '/app/admin/destinos': typeof AppAdminDestinosRoute
+  '/app/admin/empresas': typeof AppAdminEmpresasRoute
+  '/app/admin/fornecedores': typeof AppAdminFornecedoresRoute
+  '/app/admin/itens': typeof AppAdminItensRoute
+  '/app/admin/usuarios': typeof AppAdminUsuariosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/app/aprovacoes': typeof AppAprovacoesRoute
+  '/app/compras': typeof AppComprasRoute
+  '/app/estoque': typeof AppEstoqueRoute
+  '/app/financeiro': typeof AppFinanceiroRoute
+  '/app/solicitacoes': typeof AppSolicitacoesRoute
+  '/app/': typeof AppIndexRoute
+  '/app/admin/categorias': typeof AppAdminCategoriasRoute
+  '/app/admin/config': typeof AppAdminConfigRoute
+  '/app/admin/departamentos': typeof AppAdminDepartamentosRoute
+  '/app/admin/destinos': typeof AppAdminDestinosRoute
+  '/app/admin/empresas': typeof AppAdminEmpresasRoute
+  '/app/admin/fornecedores': typeof AppAdminFornecedoresRoute
+  '/app/admin/itens': typeof AppAdminItensRoute
+  '/app/admin/usuarios': typeof AppAdminUsuariosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/app'
+    | '/auth'
+    | '/app/aprovacoes'
+    | '/app/compras'
+    | '/app/estoque'
+    | '/app/financeiro'
+    | '/app/solicitacoes'
+    | '/app/'
+    | '/app/admin/categorias'
+    | '/app/admin/config'
+    | '/app/admin/departamentos'
+    | '/app/admin/destinos'
+    | '/app/admin/empresas'
+    | '/app/admin/fornecedores'
+    | '/app/admin/itens'
+    | '/app/admin/usuarios'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/app/aprovacoes'
+    | '/app/compras'
+    | '/app/estoque'
+    | '/app/financeiro'
+    | '/app/solicitacoes'
+    | '/app'
+    | '/app/admin/categorias'
+    | '/app/admin/config'
+    | '/app/admin/departamentos'
+    | '/app/admin/destinos'
+    | '/app/admin/empresas'
+    | '/app/admin/fornecedores'
+    | '/app/admin/itens'
+    | '/app/admin/usuarios'
+  id:
+    | '__root__'
+    | '/'
+    | '/app'
+    | '/auth'
+    | '/app/aprovacoes'
+    | '/app/compras'
+    | '/app/estoque'
+    | '/app/financeiro'
+    | '/app/solicitacoes'
+    | '/app/'
+    | '/app/admin/categorias'
+    | '/app/admin/config'
+    | '/app/admin/departamentos'
+    | '/app/admin/destinos'
+    | '/app/admin/empresas'
+    | '/app/admin/fornecedores'
+    | '/app/admin/itens'
+    | '/app/admin/usuarios'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AppRoute: typeof AppRouteWithChildren
+  AuthRoute: typeof AuthRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,22 +258,148 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app/': {
+      id: '/app/'
+      path: '/'
+      fullPath: '/app/'
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/solicitacoes': {
+      id: '/app/solicitacoes'
+      path: '/solicitacoes'
+      fullPath: '/app/solicitacoes'
+      preLoaderRoute: typeof AppSolicitacoesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/financeiro': {
+      id: '/app/financeiro'
+      path: '/financeiro'
+      fullPath: '/app/financeiro'
+      preLoaderRoute: typeof AppFinanceiroRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/estoque': {
+      id: '/app/estoque'
+      path: '/estoque'
+      fullPath: '/app/estoque'
+      preLoaderRoute: typeof AppEstoqueRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/compras': {
+      id: '/app/compras'
+      path: '/compras'
+      fullPath: '/app/compras'
+      preLoaderRoute: typeof AppComprasRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/aprovacoes': {
+      id: '/app/aprovacoes'
+      path: '/aprovacoes'
+      fullPath: '/app/aprovacoes'
+      preLoaderRoute: typeof AppAprovacoesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/admin/usuarios': {
+      id: '/app/admin/usuarios'
+      path: '/admin/usuarios'
+      fullPath: '/app/admin/usuarios'
+      preLoaderRoute: typeof AppAdminUsuariosRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/admin/itens': {
+      id: '/app/admin/itens'
+      path: '/admin/itens'
+      fullPath: '/app/admin/itens'
+      preLoaderRoute: typeof AppAdminItensRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/admin/fornecedores': {
+      id: '/app/admin/fornecedores'
+      path: '/admin/fornecedores'
+      fullPath: '/app/admin/fornecedores'
+      preLoaderRoute: typeof AppAdminFornecedoresRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/admin/empresas': {
+      id: '/app/admin/empresas'
+      path: '/admin/empresas'
+      fullPath: '/app/admin/empresas'
+      preLoaderRoute: typeof AppAdminEmpresasRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/admin/destinos': {
+      id: '/app/admin/destinos'
+      path: '/admin/destinos'
+      fullPath: '/app/admin/destinos'
+      preLoaderRoute: typeof AppAdminDestinosRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/admin/departamentos': {
+      id: '/app/admin/departamentos'
+      path: '/admin/departamentos'
+      fullPath: '/app/admin/departamentos'
+      preLoaderRoute: typeof AppAdminDepartamentosRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/admin/config': {
+      id: '/app/admin/config'
+      path: '/admin/config'
+      fullPath: '/app/admin/config'
+      preLoaderRoute: typeof AppAdminConfigRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/admin/categorias': {
+      id: '/app/admin/categorias'
+      path: '/admin/categorias'
+      fullPath: '/app/admin/categorias'
+      preLoaderRoute: typeof AppAdminCategoriasRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
+interface AppRouteChildren {
+  AppAprovacoesRoute: typeof AppAprovacoesRoute
+  AppComprasRoute: typeof AppComprasRoute
+  AppEstoqueRoute: typeof AppEstoqueRoute
+  AppFinanceiroRoute: typeof AppFinanceiroRoute
+  AppSolicitacoesRoute: typeof AppSolicitacoesRoute
+  AppIndexRoute: typeof AppIndexRoute
+  AppAdminCategoriasRoute: typeof AppAdminCategoriasRoute
+  AppAdminConfigRoute: typeof AppAdminConfigRoute
+  AppAdminDepartamentosRoute: typeof AppAdminDepartamentosRoute
+  AppAdminDestinosRoute: typeof AppAdminDestinosRoute
+  AppAdminEmpresasRoute: typeof AppAdminEmpresasRoute
+  AppAdminFornecedoresRoute: typeof AppAdminFornecedoresRoute
+  AppAdminItensRoute: typeof AppAdminItensRoute
+  AppAdminUsuariosRoute: typeof AppAdminUsuariosRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppAprovacoesRoute: AppAprovacoesRoute,
+  AppComprasRoute: AppComprasRoute,
+  AppEstoqueRoute: AppEstoqueRoute,
+  AppFinanceiroRoute: AppFinanceiroRoute,
+  AppSolicitacoesRoute: AppSolicitacoesRoute,
+  AppIndexRoute: AppIndexRoute,
+  AppAdminCategoriasRoute: AppAdminCategoriasRoute,
+  AppAdminConfigRoute: AppAdminConfigRoute,
+  AppAdminDepartamentosRoute: AppAdminDepartamentosRoute,
+  AppAdminDestinosRoute: AppAdminDestinosRoute,
+  AppAdminEmpresasRoute: AppAdminEmpresasRoute,
+  AppAdminFornecedoresRoute: AppAdminFornecedoresRoute,
+  AppAdminItensRoute: AppAdminItensRoute,
+  AppAdminUsuariosRoute: AppAdminUsuariosRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AppRoute: AppRouteWithChildren,
+  AuthRoute: AuthRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
