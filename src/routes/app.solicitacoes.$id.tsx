@@ -14,6 +14,7 @@ import {
   Calendar,
   User as UserIcon,
   Ban,
+  Printer,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth-context";
@@ -193,11 +194,14 @@ function SolicitacaoDetail() {
             <span className="font-mono">{s.number}</span> · criada em {formatDateTime(s.created_at)}
           </p>
         </div>
+        <Button variant="outline" size="sm" className="no-print" onClick={() => window.print()}>
+          <Printer className="mr-2 h-4 w-4" /> Imprimir
+        </Button>
       </div>
 
       {/* Ações do fluxo */}
       {(showSubmit || showAdvance || showReject || showCancel) && (
-        <Card className="flex flex-wrap items-center gap-2 p-4">
+        <Card className="flex flex-wrap items-center gap-2 p-4 no-print">
           {showSubmit && (
             <Button onClick={() => submit.mutate()} disabled={submit.isPending}>
               <Send className="mr-2 h-4 w-4" /> Enviar para aprovação
