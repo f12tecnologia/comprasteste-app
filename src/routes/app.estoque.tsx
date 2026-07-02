@@ -386,7 +386,7 @@ function MovementDialog({
         _stock_item_id: payload.item.id,
         _type: payload.type,
         _quantity: qty,
-        _notes: notes || null,
+        _notes: notes || undefined,
       });
       if (error) throw error;
     },
@@ -449,8 +449,8 @@ function LoanDialog({ item, onClose, onDone }: { item: StockItem | null; onClose
         _stock_item_id: item.id,
         _borrower_id: borrowerId,
         _quantity: qty,
-        _due_at: due ? new Date(due).toISOString() : null,
-        _notes: notes || null,
+        _due_at: due ? new Date(due).toISOString() : undefined,
+        _notes: notes || undefined,
       });
       if (error) throw error;
     },
@@ -596,7 +596,7 @@ function LoansTab({ canManage }: { canManage: boolean }) {
 
   const returnLoan = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.rpc("return_tool_loan", { _loan_id: id, _notes: null });
+      const { error } = await supabase.rpc("return_tool_loan", { _loan_id: id, _notes: undefined });
       if (error) throw error;
     },
     onSuccess: () => {
