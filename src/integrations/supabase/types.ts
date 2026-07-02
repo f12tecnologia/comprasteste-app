@@ -231,6 +231,312 @@ export type Database = {
           },
         ]
       }
+      solicitation_attachments: {
+        Row: {
+          created_at: string
+          filename: string
+          id: string
+          kind: string
+          mime_type: string | null
+          size_bytes: number | null
+          solicitation_id: string
+          storage_path: string
+          uploader_id: string
+        }
+        Insert: {
+          created_at?: string
+          filename: string
+          id?: string
+          kind?: string
+          mime_type?: string | null
+          size_bytes?: number | null
+          solicitation_id: string
+          storage_path: string
+          uploader_id: string
+        }
+        Update: {
+          created_at?: string
+          filename?: string
+          id?: string
+          kind?: string
+          mime_type?: string | null
+          size_bytes?: number | null
+          solicitation_id?: string
+          storage_path?: string
+          uploader_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "solicitation_attachments_solicitation_id_fkey"
+            columns: ["solicitation_id"]
+            isOneToOne: false
+            referencedRelation: "solicitations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      solicitation_comments: {
+        Row: {
+          author_id: string
+          body: string
+          created_at: string
+          id: string
+          solicitation_id: string
+        }
+        Insert: {
+          author_id: string
+          body: string
+          created_at?: string
+          id?: string
+          solicitation_id: string
+        }
+        Update: {
+          author_id?: string
+          body?: string
+          created_at?: string
+          id?: string
+          solicitation_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "solicitation_comments_solicitation_id_fkey"
+            columns: ["solicitation_id"]
+            isOneToOne: false
+            referencedRelation: "solicitations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      solicitation_history: {
+        Row: {
+          action: string
+          actor_id: string | null
+          comment: string | null
+          created_at: string
+          from_status: Database["public"]["Enums"]["solicitation_status"] | null
+          id: string
+          solicitation_id: string
+          to_status: Database["public"]["Enums"]["solicitation_status"] | null
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          comment?: string | null
+          created_at?: string
+          from_status?:
+            | Database["public"]["Enums"]["solicitation_status"]
+            | null
+          id?: string
+          solicitation_id: string
+          to_status?: Database["public"]["Enums"]["solicitation_status"] | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          comment?: string | null
+          created_at?: string
+          from_status?:
+            | Database["public"]["Enums"]["solicitation_status"]
+            | null
+          id?: string
+          solicitation_id?: string
+          to_status?: Database["public"]["Enums"]["solicitation_status"] | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "solicitation_history_solicitation_id_fkey"
+            columns: ["solicitation_id"]
+            isOneToOne: false
+            referencedRelation: "solicitations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      solicitation_items: {
+        Row: {
+          category_id: string | null
+          created_at: string
+          description: string
+          estimated_total: number | null
+          estimated_unit_price: number
+          id: string
+          item_id: string | null
+          notes: string | null
+          position: number
+          quantity: number
+          solicitation_id: string
+          unit: string
+          updated_at: string
+        }
+        Insert: {
+          category_id?: string | null
+          created_at?: string
+          description: string
+          estimated_total?: number | null
+          estimated_unit_price?: number
+          id?: string
+          item_id?: string | null
+          notes?: string | null
+          position?: number
+          quantity?: number
+          solicitation_id: string
+          unit?: string
+          updated_at?: string
+        }
+        Update: {
+          category_id?: string | null
+          created_at?: string
+          description?: string
+          estimated_total?: number | null
+          estimated_unit_price?: number
+          id?: string
+          item_id?: string | null
+          notes?: string | null
+          position?: number
+          quantity?: number
+          solicitation_id?: string
+          unit?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "solicitation_items_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "solicitation_items_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "solicitation_items_solicitation_id_fkey"
+            columns: ["solicitation_id"]
+            isOneToOne: false
+            referencedRelation: "solicitations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      solicitations: {
+        Row: {
+          approved_manager_at: string | null
+          approved_manager_by: string | null
+          approved_purchases_at: string | null
+          approved_purchases_by: string | null
+          approved_purchases_manager_at: string | null
+          approved_purchases_manager_by: string | null
+          company_id: string | null
+          completed_at: string | null
+          created_at: string
+          department_id: string | null
+          destination_id: string | null
+          estimated_total: number
+          final_total: number | null
+          id: string
+          justification: string | null
+          needed_by: string | null
+          number: string
+          paid_at: string | null
+          paid_by: string | null
+          priority: Database["public"]["Enums"]["solicitation_priority"]
+          rejected_at: string | null
+          rejected_by: string | null
+          rejection_reason: string | null
+          requester_id: string
+          status: Database["public"]["Enums"]["solicitation_status"]
+          submitted_at: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          approved_manager_at?: string | null
+          approved_manager_by?: string | null
+          approved_purchases_at?: string | null
+          approved_purchases_by?: string | null
+          approved_purchases_manager_at?: string | null
+          approved_purchases_manager_by?: string | null
+          company_id?: string | null
+          completed_at?: string | null
+          created_at?: string
+          department_id?: string | null
+          destination_id?: string | null
+          estimated_total?: number
+          final_total?: number | null
+          id?: string
+          justification?: string | null
+          needed_by?: string | null
+          number?: string
+          paid_at?: string | null
+          paid_by?: string | null
+          priority?: Database["public"]["Enums"]["solicitation_priority"]
+          rejected_at?: string | null
+          rejected_by?: string | null
+          rejection_reason?: string | null
+          requester_id: string
+          status?: Database["public"]["Enums"]["solicitation_status"]
+          submitted_at?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          approved_manager_at?: string | null
+          approved_manager_by?: string | null
+          approved_purchases_at?: string | null
+          approved_purchases_by?: string | null
+          approved_purchases_manager_at?: string | null
+          approved_purchases_manager_by?: string | null
+          company_id?: string | null
+          completed_at?: string | null
+          created_at?: string
+          department_id?: string | null
+          destination_id?: string | null
+          estimated_total?: number
+          final_total?: number | null
+          id?: string
+          justification?: string | null
+          needed_by?: string | null
+          number?: string
+          paid_at?: string | null
+          paid_by?: string | null
+          priority?: Database["public"]["Enums"]["solicitation_priority"]
+          rejected_at?: string | null
+          rejected_by?: string | null
+          rejection_reason?: string | null
+          requester_id?: string
+          status?: Database["public"]["Enums"]["solicitation_status"]
+          submitted_at?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "solicitations_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "solicitations_department_id_fkey"
+            columns: ["department_id"]
+            isOneToOne: false
+            referencedRelation: "departments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "solicitations_destination_id_fkey"
+            columns: ["destination_id"]
+            isOneToOne: false
+            referencedRelation: "destinations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       suppliers: {
         Row: {
           address: string | null
@@ -299,6 +605,11 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      can_view_solicitation: {
+        Args: { _requester_id: string; _user_id: string }
+        Returns: boolean
+      }
+      generate_solicitation_number: { Args: never; Returns: string }
       get_my_roles: {
         Args: never
         Returns: Database["public"]["Enums"]["app_role"][]
@@ -310,6 +621,162 @@ export type Database = {
         }
         Returns: boolean
       }
+      solicitation_advance: {
+        Args: { _comment?: string; _id: string }
+        Returns: {
+          approved_manager_at: string | null
+          approved_manager_by: string | null
+          approved_purchases_at: string | null
+          approved_purchases_by: string | null
+          approved_purchases_manager_at: string | null
+          approved_purchases_manager_by: string | null
+          company_id: string | null
+          completed_at: string | null
+          created_at: string
+          department_id: string | null
+          destination_id: string | null
+          estimated_total: number
+          final_total: number | null
+          id: string
+          justification: string | null
+          needed_by: string | null
+          number: string
+          paid_at: string | null
+          paid_by: string | null
+          priority: Database["public"]["Enums"]["solicitation_priority"]
+          rejected_at: string | null
+          rejected_by: string | null
+          rejection_reason: string | null
+          requester_id: string
+          status: Database["public"]["Enums"]["solicitation_status"]
+          submitted_at: string | null
+          title: string
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "solicitations"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      solicitation_cancel: {
+        Args: { _id: string; _reason?: string }
+        Returns: {
+          approved_manager_at: string | null
+          approved_manager_by: string | null
+          approved_purchases_at: string | null
+          approved_purchases_by: string | null
+          approved_purchases_manager_at: string | null
+          approved_purchases_manager_by: string | null
+          company_id: string | null
+          completed_at: string | null
+          created_at: string
+          department_id: string | null
+          destination_id: string | null
+          estimated_total: number
+          final_total: number | null
+          id: string
+          justification: string | null
+          needed_by: string | null
+          number: string
+          paid_at: string | null
+          paid_by: string | null
+          priority: Database["public"]["Enums"]["solicitation_priority"]
+          rejected_at: string | null
+          rejected_by: string | null
+          rejection_reason: string | null
+          requester_id: string
+          status: Database["public"]["Enums"]["solicitation_status"]
+          submitted_at: string | null
+          title: string
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "solicitations"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      solicitation_reject: {
+        Args: { _id: string; _reason: string }
+        Returns: {
+          approved_manager_at: string | null
+          approved_manager_by: string | null
+          approved_purchases_at: string | null
+          approved_purchases_by: string | null
+          approved_purchases_manager_at: string | null
+          approved_purchases_manager_by: string | null
+          company_id: string | null
+          completed_at: string | null
+          created_at: string
+          department_id: string | null
+          destination_id: string | null
+          estimated_total: number
+          final_total: number | null
+          id: string
+          justification: string | null
+          needed_by: string | null
+          number: string
+          paid_at: string | null
+          paid_by: string | null
+          priority: Database["public"]["Enums"]["solicitation_priority"]
+          rejected_at: string | null
+          rejected_by: string | null
+          rejection_reason: string | null
+          requester_id: string
+          status: Database["public"]["Enums"]["solicitation_status"]
+          submitted_at: string | null
+          title: string
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "solicitations"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      solicitation_submit: {
+        Args: { _id: string }
+        Returns: {
+          approved_manager_at: string | null
+          approved_manager_by: string | null
+          approved_purchases_at: string | null
+          approved_purchases_by: string | null
+          approved_purchases_manager_at: string | null
+          approved_purchases_manager_by: string | null
+          company_id: string | null
+          completed_at: string | null
+          created_at: string
+          department_id: string | null
+          destination_id: string | null
+          estimated_total: number
+          final_total: number | null
+          id: string
+          justification: string | null
+          needed_by: string | null
+          number: string
+          paid_at: string | null
+          paid_by: string | null
+          priority: Database["public"]["Enums"]["solicitation_priority"]
+          rejected_at: string | null
+          rejected_by: string | null
+          rejection_reason: string | null
+          requester_id: string
+          status: Database["public"]["Enums"]["solicitation_status"]
+          submitted_at: string | null
+          title: string
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "solicitations"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
     }
     Enums: {
       app_role:
@@ -320,6 +787,17 @@ export type Database = {
         | "gerente_compras"
         | "financeiro"
         | "estoque"
+      solicitation_priority: "baixa" | "normal" | "alta" | "urgente"
+      solicitation_status:
+        | "rascunho"
+        | "aguardando_gerente"
+        | "aguardando_compras"
+        | "aguardando_gerente_compras"
+        | "aguardando_comprovante"
+        | "aguardando_pagamento"
+        | "concluido"
+        | "rejeitado"
+        | "cancelado"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -455,6 +933,18 @@ export const Constants = {
         "gerente_compras",
         "financeiro",
         "estoque",
+      ],
+      solicitation_priority: ["baixa", "normal", "alta", "urgente"],
+      solicitation_status: [
+        "rascunho",
+        "aguardando_gerente",
+        "aguardando_compras",
+        "aguardando_gerente_compras",
+        "aguardando_comprovante",
+        "aguardando_pagamento",
+        "concluido",
+        "rejeitado",
+        "cancelado",
       ],
     },
   },
