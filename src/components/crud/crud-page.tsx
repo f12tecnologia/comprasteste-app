@@ -232,7 +232,7 @@ export function CrudPage({
   );
 }
 
-export function StatusBadge({ active }: { active: boolean }) {
+export function StatusBadge({ active }: { active?: boolean | null }) {
   return active ? (
     <Badge className="bg-success/15 text-success hover:bg-success/20 border-transparent">Ativo</Badge>
   ) : (
