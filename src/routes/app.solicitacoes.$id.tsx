@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -220,13 +220,6 @@ function SolicitacaoDetail() {
           {showCancel && (
             <Button variant="outline" onClick={() => setCancelOpen(true)}>
               <Ban className="mr-2 h-4 w-4" /> Cancelar
-            </Button>
-          )}
-          {s.status === "rascunho" && isOwner && (
-            <Button asChild variant="outline">
-              <Link to="/app/solicitacoes/$id/editar" params={{ id: s.id }}>
-                Editar
-              </Link>
             </Button>
           )}
         </Card>
