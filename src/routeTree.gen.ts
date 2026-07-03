@@ -31,7 +31,6 @@ import { Route as AppAdminDestinosRouteImport } from './routes/app.admin.destino
 import { Route as AppAdminDepartamentosRouteImport } from './routes/app.admin.departamentos'
 import { Route as AppAdminConfigRouteImport } from './routes/app.admin.config'
 import { Route as AppAdminCategoriasRouteImport } from './routes/app.admin.categorias'
-import { Route as ApiPublicBootstrapAdminRouteImport } from './routes/api/public/bootstrap-admin'
 
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
@@ -143,11 +142,6 @@ const AppAdminCategoriasRoute = AppAdminCategoriasRouteImport.update({
   path: '/admin/categorias',
   getParentRoute: () => AppRoute,
 } as any)
-const ApiPublicBootstrapAdminRoute = ApiPublicBootstrapAdminRouteImport.update({
-  id: '/api/public/bootstrap-admin',
-  path: '/api/public/bootstrap-admin',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -162,7 +156,6 @@ export interface FileRoutesByFullPath {
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app/solicitacoes': typeof AppSolicitacoesRouteWithChildren
   '/app/': typeof AppIndexRoute
-  '/api/public/bootstrap-admin': typeof ApiPublicBootstrapAdminRoute
   '/app/admin/categorias': typeof AppAdminCategoriasRoute
   '/app/admin/config': typeof AppAdminConfigRoute
   '/app/admin/departamentos': typeof AppAdminDepartamentosRoute
@@ -186,7 +179,6 @@ export interface FileRoutesByTo {
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app/solicitacoes': typeof AppSolicitacoesRouteWithChildren
   '/app': typeof AppIndexRoute
-  '/api/public/bootstrap-admin': typeof ApiPublicBootstrapAdminRoute
   '/app/admin/categorias': typeof AppAdminCategoriasRoute
   '/app/admin/config': typeof AppAdminConfigRoute
   '/app/admin/departamentos': typeof AppAdminDepartamentosRoute
@@ -212,7 +204,6 @@ export interface FileRoutesById {
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app/solicitacoes': typeof AppSolicitacoesRouteWithChildren
   '/app/': typeof AppIndexRoute
-  '/api/public/bootstrap-admin': typeof ApiPublicBootstrapAdminRoute
   '/app/admin/categorias': typeof AppAdminCategoriasRoute
   '/app/admin/config': typeof AppAdminConfigRoute
   '/app/admin/departamentos': typeof AppAdminDepartamentosRoute
@@ -239,7 +230,6 @@ export interface FileRouteTypes {
     | '/app/relatorios'
     | '/app/solicitacoes'
     | '/app/'
-    | '/api/public/bootstrap-admin'
     | '/app/admin/categorias'
     | '/app/admin/config'
     | '/app/admin/departamentos'
@@ -263,7 +253,6 @@ export interface FileRouteTypes {
     | '/app/relatorios'
     | '/app/solicitacoes'
     | '/app'
-    | '/api/public/bootstrap-admin'
     | '/app/admin/categorias'
     | '/app/admin/config'
     | '/app/admin/departamentos'
@@ -288,7 +277,6 @@ export interface FileRouteTypes {
     | '/app/relatorios'
     | '/app/solicitacoes'
     | '/app/'
-    | '/api/public/bootstrap-admin'
     | '/app/admin/categorias'
     | '/app/admin/config'
     | '/app/admin/departamentos'
@@ -305,7 +293,6 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AppRoute: typeof AppRouteWithChildren
   AuthRoute: typeof AuthRoute
-  ApiPublicBootstrapAdminRoute: typeof ApiPublicBootstrapAdminRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -464,13 +451,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAdminCategoriasRouteImport
       parentRoute: typeof AppRoute
     }
-    '/api/public/bootstrap-admin': {
-      id: '/api/public/bootstrap-admin'
-      path: '/api/public/bootstrap-admin'
-      fullPath: '/api/public/bootstrap-admin'
-      preLoaderRoute: typeof ApiPublicBootstrapAdminRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -534,7 +514,6 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppRoute: AppRouteWithChildren,
   AuthRoute: AuthRoute,
-  ApiPublicBootstrapAdminRoute: ApiPublicBootstrapAdminRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
