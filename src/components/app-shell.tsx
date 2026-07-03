@@ -21,6 +21,7 @@ import {
   BarChart3,
   User as UserIcon,
   Bell,
+  Home,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -112,25 +113,66 @@ const NAV: { section: string; items: NavItem[] }[] = [
 
 export function AppShell() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { pathname } = useLocation();
   return (
-    <div className="flex min-h-screen bg-background">
+    <div className="flex min-h-[100dvh] bg-background">
       <aside className="hidden w-64 shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground md:flex">
         <SidebarContent />
       </aside>
-      <div className="flex flex-1 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col">
         <TopBar onMenu={() => setMobileOpen(true)} />
         <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
           <SheetContent side="left" className="w-64 border-0 bg-sidebar p-0 text-sidebar-foreground">
             <SidebarContent onNavigate={() => setMobileOpen(false)} />
           </SheetContent>
         </Sheet>
-        <main className="flex-1 overflow-x-hidden">
-          <div className="mx-auto max-w-7xl px-4 py-6 md:px-8">
+        <main className="flex-1 overflow-x-hidden pb-20 md:pb-0 safe-pb">
+          <div
+            key={pathname}
+            className="mx-auto max-w-7xl px-4 py-4 animate-page-in md:px-8 md:py-6"
+          >
             <Outlet />
           </div>
         </main>
+        <MobileBottomNav />
       </div>
     </div>
+  );
+}
+
+function MobileBottomNav() {
+  const { pathname } = useLocation();
+  const items = [
+    { to: "/app", label: "Início", icon: Home, match: (p: string) => p === "/app" },
+    { to: "/app/solicitacoes", label: "Solicitações", icon: FileText, match: (p: string) => p.startsWith("/app/solicitacoes") },
+    { to: "/app/notificacoes", label: "Alertas", icon: Bell, match: (p: string) => p.startsWith("/app/notificacoes") },
+    { to: "/app/perfil", label: "Perfil", icon: UserIcon, match: (p: string) => p.startsWith("/app/perfil") },
+  ];
+  return (
+    <nav
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/85 backdrop-blur-lg safe-pb md:hidden"
+      aria-label="Navegação principal"
+    >
+      <ul className="mx-auto grid max-w-md grid-cols-4">
+        {items.map((it) => {
+          const active = it.match(pathname);
+          return (
+            <li key={it.to}>
+              <Link
+                to={it.to}
+                className={cn(
+                  "flex min-h-12 flex-col items-center justify-center gap-0.5 px-2 py-2 text-[11px] font-medium transition-colors",
+                  active ? "text-primary" : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                <it.icon className={cn("h-5 w-5", active && "drop-shadow-[0_0_6px_var(--primary)]")} />
+                <span className="leading-none">{it.label}</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }
 
@@ -207,7 +249,7 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
   }
 
   return (
-    <header className="flex h-16 items-center justify-between border-b border-border bg-card px-4 md:px-8">
+    <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-border bg-card/85 px-4 backdrop-blur-lg safe-pt md:static md:h-16 md:bg-card md:px-8 md:backdrop-blur-none">
       <Button variant="ghost" size="icon" onClick={onMenu} className="md:hidden">
         <Menu className="h-5 w-5" />
       </Button>
