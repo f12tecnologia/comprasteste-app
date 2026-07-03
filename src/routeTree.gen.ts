@@ -14,6 +14,7 @@ import { Route as AppRouteImport } from './routes/app'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppRelatoriosRouteImport } from './routes/app.relatorios'
+import { Route as AppRecebimentosRouteImport } from './routes/app.recebimentos'
 import { Route as AppPerfilRouteImport } from './routes/app.perfil'
 import { Route as AppNotificacoesRouteImport } from './routes/app.notificacoes'
 import { Route as AppFinanceiroRouteImport } from './routes/app.financeiro'
@@ -58,6 +59,11 @@ const AppIndexRoute = AppIndexRouteImport.update({
 const AppRelatoriosRoute = AppRelatoriosRouteImport.update({
   id: '/relatorios',
   path: '/relatorios',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRecebimentosRoute = AppRecebimentosRouteImport.update({
+  id: '/recebimentos',
+  path: '/recebimentos',
   getParentRoute: () => AppRoute,
 } as any)
 const AppPerfilRoute = AppPerfilRouteImport.update({
@@ -172,6 +178,7 @@ export interface FileRoutesByFullPath {
   '/app/financeiro': typeof AppFinanceiroRoute
   '/app/notificacoes': typeof AppNotificacoesRoute
   '/app/perfil': typeof AppPerfilRoute
+  '/app/recebimentos': typeof AppRecebimentosRoute
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app/': typeof AppIndexRoute
   '/app/admin/categorias': typeof AppAdminCategoriasRoute
@@ -198,6 +205,7 @@ export interface FileRoutesByTo {
   '/app/financeiro': typeof AppFinanceiroRoute
   '/app/notificacoes': typeof AppNotificacoesRoute
   '/app/perfil': typeof AppPerfilRoute
+  '/app/recebimentos': typeof AppRecebimentosRoute
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app': typeof AppIndexRoute
   '/app/admin/categorias': typeof AppAdminCategoriasRoute
@@ -226,6 +234,7 @@ export interface FileRoutesById {
   '/app/financeiro': typeof AppFinanceiroRoute
   '/app/notificacoes': typeof AppNotificacoesRoute
   '/app/perfil': typeof AppPerfilRoute
+  '/app/recebimentos': typeof AppRecebimentosRoute
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app/': typeof AppIndexRoute
   '/app/admin/categorias': typeof AppAdminCategoriasRoute
@@ -255,6 +264,7 @@ export interface FileRouteTypes {
     | '/app/financeiro'
     | '/app/notificacoes'
     | '/app/perfil'
+    | '/app/recebimentos'
     | '/app/relatorios'
     | '/app/'
     | '/app/admin/categorias'
@@ -281,6 +291,7 @@ export interface FileRouteTypes {
     | '/app/financeiro'
     | '/app/notificacoes'
     | '/app/perfil'
+    | '/app/recebimentos'
     | '/app/relatorios'
     | '/app'
     | '/app/admin/categorias'
@@ -308,6 +319,7 @@ export interface FileRouteTypes {
     | '/app/financeiro'
     | '/app/notificacoes'
     | '/app/perfil'
+    | '/app/recebimentos'
     | '/app/relatorios'
     | '/app/'
     | '/app/admin/categorias'
@@ -366,6 +378,13 @@ declare module '@tanstack/react-router' {
       path: '/relatorios'
       fullPath: '/app/relatorios'
       preLoaderRoute: typeof AppRelatoriosRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/recebimentos': {
+      id: '/app/recebimentos'
+      path: '/recebimentos'
+      fullPath: '/app/recebimentos'
+      preLoaderRoute: typeof AppRecebimentosRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/perfil': {
@@ -519,6 +538,7 @@ interface AppRouteChildren {
   AppFinanceiroRoute: typeof AppFinanceiroRoute
   AppNotificacoesRoute: typeof AppNotificacoesRoute
   AppPerfilRoute: typeof AppPerfilRoute
+  AppRecebimentosRoute: typeof AppRecebimentosRoute
   AppRelatoriosRoute: typeof AppRelatoriosRoute
   AppIndexRoute: typeof AppIndexRoute
   AppAdminCategoriasRoute: typeof AppAdminCategoriasRoute
@@ -544,6 +564,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppFinanceiroRoute: AppFinanceiroRoute,
   AppNotificacoesRoute: AppNotificacoesRoute,
   AppPerfilRoute: AppPerfilRoute,
+  AppRecebimentosRoute: AppRecebimentosRoute,
   AppRelatoriosRoute: AppRelatoriosRoute,
   AppIndexRoute: AppIndexRoute,
   AppAdminCategoriasRoute: AppAdminCategoriasRoute,
