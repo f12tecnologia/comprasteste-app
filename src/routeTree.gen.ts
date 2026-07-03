@@ -30,6 +30,7 @@ import { Route as AppAdminEmpresasRouteImport } from './routes/app.admin.empresa
 import { Route as AppAdminDestinosRouteImport } from './routes/app.admin.destinos'
 import { Route as AppAdminDepartamentosRouteImport } from './routes/app.admin.departamentos'
 import { Route as AppAdminConfigRouteImport } from './routes/app.admin.config'
+import { Route as AppAdminCidadesRouteImport } from './routes/app.admin.cidades'
 import { Route as AppAdminCategoriasRouteImport } from './routes/app.admin.categorias'
 
 const AuthRoute = AuthRouteImport.update({
@@ -137,6 +138,11 @@ const AppAdminConfigRoute = AppAdminConfigRouteImport.update({
   path: '/admin/config',
   getParentRoute: () => AppRoute,
 } as any)
+const AppAdminCidadesRoute = AppAdminCidadesRouteImport.update({
+  id: '/admin/cidades',
+  path: '/admin/cidades',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppAdminCategoriasRoute = AppAdminCategoriasRouteImport.update({
   id: '/admin/categorias',
   path: '/admin/categorias',
@@ -156,6 +162,7 @@ export interface FileRoutesByFullPath {
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app/': typeof AppIndexRoute
   '/app/admin/categorias': typeof AppAdminCategoriasRoute
+  '/app/admin/cidades': typeof AppAdminCidadesRoute
   '/app/admin/config': typeof AppAdminConfigRoute
   '/app/admin/departamentos': typeof AppAdminDepartamentosRoute
   '/app/admin/destinos': typeof AppAdminDestinosRoute
@@ -179,6 +186,7 @@ export interface FileRoutesByTo {
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app': typeof AppIndexRoute
   '/app/admin/categorias': typeof AppAdminCategoriasRoute
+  '/app/admin/cidades': typeof AppAdminCidadesRoute
   '/app/admin/config': typeof AppAdminConfigRoute
   '/app/admin/departamentos': typeof AppAdminDepartamentosRoute
   '/app/admin/destinos': typeof AppAdminDestinosRoute
@@ -204,6 +212,7 @@ export interface FileRoutesById {
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app/': typeof AppIndexRoute
   '/app/admin/categorias': typeof AppAdminCategoriasRoute
+  '/app/admin/cidades': typeof AppAdminCidadesRoute
   '/app/admin/config': typeof AppAdminConfigRoute
   '/app/admin/departamentos': typeof AppAdminDepartamentosRoute
   '/app/admin/destinos': typeof AppAdminDestinosRoute
@@ -230,6 +239,7 @@ export interface FileRouteTypes {
     | '/app/relatorios'
     | '/app/'
     | '/app/admin/categorias'
+    | '/app/admin/cidades'
     | '/app/admin/config'
     | '/app/admin/departamentos'
     | '/app/admin/destinos'
@@ -253,6 +263,7 @@ export interface FileRouteTypes {
     | '/app/relatorios'
     | '/app'
     | '/app/admin/categorias'
+    | '/app/admin/cidades'
     | '/app/admin/config'
     | '/app/admin/departamentos'
     | '/app/admin/destinos'
@@ -277,6 +288,7 @@ export interface FileRouteTypes {
     | '/app/relatorios'
     | '/app/'
     | '/app/admin/categorias'
+    | '/app/admin/cidades'
     | '/app/admin/config'
     | '/app/admin/departamentos'
     | '/app/admin/destinos'
@@ -444,6 +456,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAdminConfigRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/admin/cidades': {
+      id: '/app/admin/cidades'
+      path: '/admin/cidades'
+      fullPath: '/app/admin/cidades'
+      preLoaderRoute: typeof AppAdminCidadesRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/admin/categorias': {
       id: '/app/admin/categorias'
       path: '/admin/categorias'
@@ -464,6 +483,7 @@ interface AppRouteChildren {
   AppRelatoriosRoute: typeof AppRelatoriosRoute
   AppIndexRoute: typeof AppIndexRoute
   AppAdminCategoriasRoute: typeof AppAdminCategoriasRoute
+  AppAdminCidadesRoute: typeof AppAdminCidadesRoute
   AppAdminConfigRoute: typeof AppAdminConfigRoute
   AppAdminDepartamentosRoute: typeof AppAdminDepartamentosRoute
   AppAdminDestinosRoute: typeof AppAdminDestinosRoute
@@ -486,6 +506,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppRelatoriosRoute: AppRelatoriosRoute,
   AppIndexRoute: AppIndexRoute,
   AppAdminCategoriasRoute: AppAdminCategoriasRoute,
+  AppAdminCidadesRoute: AppAdminCidadesRoute,
   AppAdminConfigRoute: AppAdminConfigRoute,
   AppAdminDepartamentosRoute: AppAdminDepartamentosRoute,
   AppAdminDestinosRoute: AppAdminDestinosRoute,
