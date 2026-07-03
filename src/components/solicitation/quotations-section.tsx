@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Trophy, Plus, Trash2, ShoppingCart } from "lucide-react";
+import { Trophy, Plus, Trash2, ShoppingCart, Table as TableIcon, LayoutGrid, TrendingDown } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth-context";
 import { Card } from "@/components/ui/card";
@@ -26,6 +26,17 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import {
   formatBRL,
   type QuotationRow,
   type QuotationItemRow,
@@ -42,6 +53,8 @@ export function QuotationsSection({
   const auth = useAuth();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
+  const [view, setView] = useState<"cards" | "compare">("cards");
+  const [confirmWinner, setConfirmWinner] = useState<QuotationRow | null>(null);
 
   const canManage = auth.hasAnyRole(["admin", "compras", "gerente_compras"]);
 
@@ -89,7 +102,11 @@ export function QuotationsSection({
       const { error } = await supabase.rpc("set_winning_quotation", { _quotation_id: quotationId });
       if (error) throw error;
     },
-    onSuccess: () => { toast.success("Cotação escolhida"); invalidate(); },
+    onSuccess: () => {
+      toast.success("Cotação vencedora definida. Avance a solicitação para 'Aguardando comprovante'.");
+      setConfirmWinner(null);
+      invalidate();
+    },
     onError: (e: Error) => toast.error(e.message),
   });
 
@@ -102,14 +119,43 @@ export function QuotationsSection({
     onError: (e: Error) => toast.error(e.message),
   });
 
+  const quotations = quotationsQ.data ?? [];
+  const cheapest = quotations.reduce<QuotationRow | null>(
+    (min, q) => (min === null || Number(q.total) < Number(min.total) ? q : min),
+    null,
+  );
+  const otherTotals = confirmWinner
+    ? quotations.filter((q) => q.id !== confirmWinner.id).map((q) => Number(q.total))
+    : [];
+  const avgOthers = otherTotals.length
+    ? otherTotals.reduce((a, b) => a + b, 0) / otherTotals.length
+    : 0;
+  const maxOther = otherTotals.length ? Math.max(...otherTotals) : 0;
+
   return (
     <Card className="p-6">
       <div className="mb-4 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <ShoppingCart className="h-4 w-4" />
           <h2 className="font-heading text-lg font-semibold">Cotações</h2>
+          {quotations.length > 1 && (
+            <Badge variant="outline" className="ml-1">{quotations.length} propostas</Badge>
+          )}
         </div>
-        {canManage && (
+        <div className="flex items-center gap-2">
+          {quotations.length > 1 && (
+            <Tabs value={view} onValueChange={(v) => setView(v as "cards" | "compare")}>
+              <TabsList className="h-8">
+                <TabsTrigger value="cards" className="h-7 px-2 text-xs">
+                  <LayoutGrid className="mr-1 h-3 w-3" /> Cards
+                </TabsTrigger>
+                <TabsTrigger value="compare" className="h-7 px-2 text-xs">
+                  <TableIcon className="mr-1 h-3 w-3" /> Comparar
+                </TabsTrigger>
+              </TabsList>
+            </Tabs>
+          )}
+          {canManage && (
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
               <Button variant="outline" size="sm">
@@ -123,22 +169,40 @@ export function QuotationsSection({
               onClose={() => { setOpen(false); invalidate(); }}
             />
           </Dialog>
-        )}
+          )}
+        </div>
       </div>
 
       {quotationsQ.isLoading ? (
         <p className="text-sm text-muted-foreground">Carregando...</p>
-      ) : (quotationsQ.data ?? []).length === 0 ? (
+      ) : quotations.length === 0 ? (
         <p className="text-sm text-muted-foreground">Nenhuma cotação registrada.</p>
+      ) : view === "compare" && quotations.length > 1 ? (
+        <CompareTable
+          quotations={quotations}
+          quotationItems={quotationItemsQ.data ?? []}
+          items={items}
+          suppliers={suppliersQ.data ?? []}
+          cheapestId={cheapest?.id ?? null}
+          canManage={canManage}
+          onPickWinner={(q) => setConfirmWinner(q)}
+        />
       ) : (
         <div className="space-y-3">
-          {(quotationsQ.data ?? []).map((q) => {
+          {quotations.map((q) => {
             const supplier = (suppliersQ.data ?? []).find((s) => s.id === q.supplier_id);
             const qItems = (quotationItemsQ.data ?? []).filter((qi) => qi.quotation_id === q.id);
+            const isCheapest = cheapest?.id === q.id;
             return (
               <div
                 key={q.id}
-                className={`rounded-lg border p-4 ${q.is_winner ? "border-emerald-500 bg-emerald-500/5" : "border-border"}`}
+                className={`rounded-lg border p-4 ${
+                  q.is_winner
+                    ? "border-emerald-500 bg-emerald-500/5"
+                    : isCheapest
+                      ? "border-sky-500/60 bg-sky-500/5"
+                      : "border-border"
+                }`}
               >
                 <div className="mb-2 flex items-start justify-between gap-3">
                   <div>
@@ -147,6 +211,11 @@ export function QuotationsSection({
                       {q.is_winner && (
                         <Badge className="border-0 bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">
                           <Trophy className="mr-1 h-3 w-3" /> Vencedora
+                        </Badge>
+                      )}
+                      {!q.is_winner && isCheapest && quotations.length > 1 && (
+                        <Badge className="border-0 bg-sky-500/20 text-sky-700 dark:text-sky-300">
+                          <TrendingDown className="mr-1 h-3 w-3" /> Menor preço
                         </Badge>
                       )}
                     </div>
@@ -159,6 +228,11 @@ export function QuotationsSection({
                     <div className="text-xs text-muted-foreground">
                       Itens {formatBRL(q.items_total)} · Frete {formatBRL(q.shipping_cost)} · Desc {formatBRL(q.discount)}
                     </div>
+                    {cheapest && !isCheapest && (
+                      <div className="mt-1 text-xs text-amber-600 dark:text-amber-400">
+                        +{formatBRL(Number(q.total) - Number(cheapest.total))} vs. menor
+                      </div>
+                    )}
                   </div>
                 </div>
                 {qItems.length > 0 && (
@@ -192,7 +266,7 @@ export function QuotationsSection({
                 {canManage && (
                   <div className="mt-3 flex justify-end gap-2">
                     {!q.is_winner && (
-                      <Button size="sm" variant="outline" onClick={() => setWinner.mutate(q.id)}>
+                      <Button size="sm" variant="outline" onClick={() => setConfirmWinner(q)}>
                         <Trophy className="mr-2 h-3 w-3" /> Marcar vencedora
                       </Button>
                     )}
@@ -206,7 +280,207 @@ export function QuotationsSection({
           })}
         </div>
       )}
+
+      <AlertDialog open={!!confirmWinner} onOpenChange={(o) => !o && setConfirmWinner(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Marcar como vencedora?</AlertDialogTitle>
+            <AlertDialogDescription asChild>
+              <div className="space-y-2 text-sm">
+                <div>
+                  Fornecedor:{" "}
+                  <strong>
+                    {(suppliersQ.data ?? []).find((s) => s.id === confirmWinner?.supplier_id)?.name ??
+                      confirmWinner?.supplier_id.slice(0, 8)}
+                  </strong>
+                </div>
+                <div>
+                  Total: <strong className="tabular-nums">{formatBRL(confirmWinner?.total)}</strong>
+                </div>
+                {otherTotals.length > 0 && confirmWinner && (
+                  <div className="rounded-md bg-muted/50 p-2 text-xs">
+                    <div>
+                      vs. média das outras ({otherTotals.length}):{" "}
+                      <span className="tabular-nums">{formatBRL(avgOthers)}</span>{" "}
+                      <span
+                        className={
+                          Number(confirmWinner.total) <= avgOthers ? "text-emerald-600" : "text-amber-600"
+                        }
+                      >
+                        ({Number(confirmWinner.total) <= avgOthers ? "-" : "+"}
+                        {formatBRL(Math.abs(Number(confirmWinner.total) - avgOthers))})
+                      </span>
+                    </div>
+                    <div>
+                      vs. maior:{" "}
+                      <span className="tabular-nums">{formatBRL(maxOther)}</span>{" "}
+                      <span className="text-emerald-600">
+                        (economia {formatBRL(Math.max(0, maxOther - Number(confirmWinner.total)))})
+                      </span>
+                    </div>
+                  </div>
+                )}
+                <p className="text-xs text-muted-foreground">
+                  A solicitação será atualizada com este fornecedor e valor final. Depois, avance para "Aguardando comprovante".
+                </p>
+              </div>
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={setWinner.isPending}>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              disabled={setWinner.isPending}
+              onClick={() => confirmWinner && setWinner.mutate(confirmWinner.id)}
+            >
+              Confirmar vencedora
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </Card>
+  );
+}
+
+function CompareTable({
+  quotations,
+  quotationItems,
+  items,
+  suppliers,
+  cheapestId,
+  canManage,
+  onPickWinner,
+}: {
+  quotations: QuotationRow[];
+  quotationItems: QuotationItemRow[];
+  items: SolicitationItemRow[];
+  suppliers: { id: string; name: string }[];
+  cheapestId: string | null;
+  canManage: boolean;
+  onPickWinner: (q: QuotationRow) => void;
+}) {
+  const supplierName = (id: string) => suppliers.find((s) => s.id === id)?.name ?? id.slice(0, 8);
+  const priceFor = (qid: string, itemId: string) =>
+    quotationItems.find((qi) => qi.quotation_id === qid && qi.solicitation_item_id === itemId);
+  const bestForItem = (itemId: string) => {
+    let best: { qid: string; unit: number } | null = null;
+    for (const q of quotations) {
+      const qi = priceFor(q.id, itemId);
+      if (!qi) continue;
+      const unit = Number(qi.unit_price);
+      if (best === null || unit < best.unit) best = { qid: q.id, unit };
+    }
+    return best;
+  };
+
+  return (
+    <div className="overflow-x-auto rounded-lg border border-border">
+      <table className="w-full text-sm">
+        <thead className="bg-muted/50 text-xs uppercase text-muted-foreground">
+          <tr>
+            <th className="px-3 py-2 text-left font-medium">Item</th>
+            {quotations.map((q) => (
+              <th
+                key={q.id}
+                className={`px-3 py-2 text-right font-medium ${
+                  q.is_winner ? "bg-emerald-500/10" : q.id === cheapestId ? "bg-sky-500/10" : ""
+                }`}
+              >
+                <div className="flex items-center justify-end gap-1">
+                  {q.is_winner && <Trophy className="h-3 w-3 text-emerald-600" />}
+                  {supplierName(q.supplier_id)}
+                </div>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {items.map((it) => {
+            const best = bestForItem(it.id);
+            return (
+              <tr key={it.id} className="border-t border-border">
+                <td className="px-3 py-2">
+                  {it.description}
+                  <div className="text-xs text-muted-foreground">
+                    {Number(it.quantity)} {it.unit}
+                  </div>
+                </td>
+                {quotations.map((q) => {
+                  const qi = priceFor(q.id, it.id);
+                  const isBest = best && best.qid === q.id && quotations.length > 1;
+                  return (
+                    <td
+                      key={q.id}
+                      className={`px-3 py-2 text-right tabular-nums ${
+                        isBest ? "font-semibold text-sky-700 dark:text-sky-300" : ""
+                      }`}
+                    >
+                      {qi ? formatBRL(qi.unit_price) : "—"}
+                    </td>
+                  );
+                })}
+              </tr>
+            );
+          })}
+        </tbody>
+        <tfoot className="bg-muted/30 text-xs">
+          <tr className="border-t border-border">
+            <td className="px-3 py-2 text-muted-foreground">Frete</td>
+            {quotations.map((q) => (
+              <td key={q.id} className="px-3 py-2 text-right tabular-nums">{formatBRL(q.shipping_cost)}</td>
+            ))}
+          </tr>
+          <tr>
+            <td className="px-3 py-2 text-muted-foreground">Desconto</td>
+            {quotations.map((q) => (
+              <td key={q.id} className="px-3 py-2 text-right tabular-nums">{formatBRL(q.discount)}</td>
+            ))}
+          </tr>
+          <tr>
+            <td className="px-3 py-2 text-muted-foreground">Entrega (dias)</td>
+            {quotations.map((q) => (
+              <td key={q.id} className="px-3 py-2 text-right tabular-nums">{q.delivery_days ?? "—"}</td>
+            ))}
+          </tr>
+          <tr>
+            <td className="px-3 py-2 text-muted-foreground">Pagamento</td>
+            {quotations.map((q) => (
+              <td key={q.id} className="px-3 py-2 text-right text-xs">{q.payment_terms ?? "—"}</td>
+            ))}
+          </tr>
+          <tr className="border-t border-border">
+            <td className="px-3 py-2 font-medium">Total</td>
+            {quotations.map((q) => (
+              <td
+                key={q.id}
+                className={`px-3 py-2 text-right font-heading text-base font-semibold tabular-nums ${
+                  q.is_winner
+                    ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                    : q.id === cheapestId
+                      ? "bg-sky-500/10 text-sky-700 dark:text-sky-300"
+                      : ""
+                }`}
+              >
+                {formatBRL(q.total)}
+              </td>
+            ))}
+          </tr>
+          {canManage && (
+            <tr className="border-t border-border">
+              <td className="px-3 py-2" />
+              {quotations.map((q) => (
+                <td key={q.id} className="px-3 py-2 text-right">
+                  {!q.is_winner && (
+                    <Button size="sm" variant="outline" onClick={() => onPickWinner(q)}>
+                      <Trophy className="mr-1 h-3 w-3" /> Escolher
+                    </Button>
+                  )}
+                </td>
+              ))}
+            </tr>
+          )}
+        </tfoot>
+      </table>
+    </div>
   );
 }
 
