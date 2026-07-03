@@ -17,6 +17,7 @@ import { Route as AppRelatoriosRouteImport } from './routes/app.relatorios'
 import { Route as AppRecebimentosRouteImport } from './routes/app.recebimentos'
 import { Route as AppPerfilRouteImport } from './routes/app.perfil'
 import { Route as AppNotificacoesRouteImport } from './routes/app.notificacoes'
+import { Route as AppMovimentacoesRouteImport } from './routes/app.movimentacoes'
 import { Route as AppFinanceiroRouteImport } from './routes/app.financeiro'
 import { Route as AppEstoqueRouteImport } from './routes/app.estoque'
 import { Route as AppCotacoesRouteImport } from './routes/app.cotacoes'
@@ -74,6 +75,11 @@ const AppPerfilRoute = AppPerfilRouteImport.update({
 const AppNotificacoesRoute = AppNotificacoesRouteImport.update({
   id: '/notificacoes',
   path: '/notificacoes',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppMovimentacoesRoute = AppMovimentacoesRouteImport.update({
+  id: '/movimentacoes',
+  path: '/movimentacoes',
   getParentRoute: () => AppRoute,
 } as any)
 const AppFinanceiroRoute = AppFinanceiroRouteImport.update({
@@ -176,6 +182,7 @@ export interface FileRoutesByFullPath {
   '/app/cotacoes': typeof AppCotacoesRoute
   '/app/estoque': typeof AppEstoqueRoute
   '/app/financeiro': typeof AppFinanceiroRoute
+  '/app/movimentacoes': typeof AppMovimentacoesRoute
   '/app/notificacoes': typeof AppNotificacoesRoute
   '/app/perfil': typeof AppPerfilRoute
   '/app/recebimentos': typeof AppRecebimentosRoute
@@ -203,6 +210,7 @@ export interface FileRoutesByTo {
   '/app/cotacoes': typeof AppCotacoesRoute
   '/app/estoque': typeof AppEstoqueRoute
   '/app/financeiro': typeof AppFinanceiroRoute
+  '/app/movimentacoes': typeof AppMovimentacoesRoute
   '/app/notificacoes': typeof AppNotificacoesRoute
   '/app/perfil': typeof AppPerfilRoute
   '/app/recebimentos': typeof AppRecebimentosRoute
@@ -232,6 +240,7 @@ export interface FileRoutesById {
   '/app/cotacoes': typeof AppCotacoesRoute
   '/app/estoque': typeof AppEstoqueRoute
   '/app/financeiro': typeof AppFinanceiroRoute
+  '/app/movimentacoes': typeof AppMovimentacoesRoute
   '/app/notificacoes': typeof AppNotificacoesRoute
   '/app/perfil': typeof AppPerfilRoute
   '/app/recebimentos': typeof AppRecebimentosRoute
@@ -262,6 +271,7 @@ export interface FileRouteTypes {
     | '/app/cotacoes'
     | '/app/estoque'
     | '/app/financeiro'
+    | '/app/movimentacoes'
     | '/app/notificacoes'
     | '/app/perfil'
     | '/app/recebimentos'
@@ -289,6 +299,7 @@ export interface FileRouteTypes {
     | '/app/cotacoes'
     | '/app/estoque'
     | '/app/financeiro'
+    | '/app/movimentacoes'
     | '/app/notificacoes'
     | '/app/perfil'
     | '/app/recebimentos'
@@ -317,6 +328,7 @@ export interface FileRouteTypes {
     | '/app/cotacoes'
     | '/app/estoque'
     | '/app/financeiro'
+    | '/app/movimentacoes'
     | '/app/notificacoes'
     | '/app/perfil'
     | '/app/recebimentos'
@@ -399,6 +411,13 @@ declare module '@tanstack/react-router' {
       path: '/notificacoes'
       fullPath: '/app/notificacoes'
       preLoaderRoute: typeof AppNotificacoesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/movimentacoes': {
+      id: '/app/movimentacoes'
+      path: '/movimentacoes'
+      fullPath: '/app/movimentacoes'
+      preLoaderRoute: typeof AppMovimentacoesRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/financeiro': {
@@ -536,6 +555,7 @@ interface AppRouteChildren {
   AppCotacoesRoute: typeof AppCotacoesRoute
   AppEstoqueRoute: typeof AppEstoqueRoute
   AppFinanceiroRoute: typeof AppFinanceiroRoute
+  AppMovimentacoesRoute: typeof AppMovimentacoesRoute
   AppNotificacoesRoute: typeof AppNotificacoesRoute
   AppPerfilRoute: typeof AppPerfilRoute
   AppRecebimentosRoute: typeof AppRecebimentosRoute
@@ -562,6 +582,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppCotacoesRoute: AppCotacoesRoute,
   AppEstoqueRoute: AppEstoqueRoute,
   AppFinanceiroRoute: AppFinanceiroRoute,
+  AppMovimentacoesRoute: AppMovimentacoesRoute,
   AppNotificacoesRoute: AppNotificacoesRoute,
   AppPerfilRoute: AppPerfilRoute,
   AppRecebimentosRoute: AppRecebimentosRoute,
