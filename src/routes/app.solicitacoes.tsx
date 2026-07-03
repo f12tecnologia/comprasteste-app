@@ -75,7 +75,7 @@ function SolicitacoesPage() {
   }, [query.data, q]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 stagger-children">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="font-heading text-2xl font-semibold">Solicitações</h1>

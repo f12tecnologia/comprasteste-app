@@ -50,7 +50,7 @@ function AprovacoesPage() {
   });
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 stagger-children">
       <div>
         <h1 className="font-heading text-2xl font-semibold">Aprovações</h1>
         <p className="text-sm text-muted-foreground">
