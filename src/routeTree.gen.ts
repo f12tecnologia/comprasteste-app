@@ -29,6 +29,7 @@ import { Route as AppAdminFornecedoresRouteImport } from './routes/app.admin.for
 import { Route as AppAdminEmpresasRouteImport } from './routes/app.admin.empresas'
 import { Route as AppAdminDestinosRouteImport } from './routes/app.admin.destinos'
 import { Route as AppAdminDepartamentosRouteImport } from './routes/app.admin.departamentos'
+import { Route as AppAdminDelegacoesRouteImport } from './routes/app.admin.delegacoes'
 import { Route as AppAdminConfigRouteImport } from './routes/app.admin.config'
 import { Route as AppAdminCidadesRouteImport } from './routes/app.admin.cidades'
 import { Route as AppAdminCategoriasRouteImport } from './routes/app.admin.categorias'
@@ -133,6 +134,11 @@ const AppAdminDepartamentosRoute = AppAdminDepartamentosRouteImport.update({
   path: '/admin/departamentos',
   getParentRoute: () => AppRoute,
 } as any)
+const AppAdminDelegacoesRoute = AppAdminDelegacoesRouteImport.update({
+  id: '/admin/delegacoes',
+  path: '/admin/delegacoes',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppAdminConfigRoute = AppAdminConfigRouteImport.update({
   id: '/admin/config',
   path: '/admin/config',
@@ -164,6 +170,7 @@ export interface FileRoutesByFullPath {
   '/app/admin/categorias': typeof AppAdminCategoriasRoute
   '/app/admin/cidades': typeof AppAdminCidadesRoute
   '/app/admin/config': typeof AppAdminConfigRoute
+  '/app/admin/delegacoes': typeof AppAdminDelegacoesRoute
   '/app/admin/departamentos': typeof AppAdminDepartamentosRoute
   '/app/admin/destinos': typeof AppAdminDestinosRoute
   '/app/admin/empresas': typeof AppAdminEmpresasRoute
@@ -188,6 +195,7 @@ export interface FileRoutesByTo {
   '/app/admin/categorias': typeof AppAdminCategoriasRoute
   '/app/admin/cidades': typeof AppAdminCidadesRoute
   '/app/admin/config': typeof AppAdminConfigRoute
+  '/app/admin/delegacoes': typeof AppAdminDelegacoesRoute
   '/app/admin/departamentos': typeof AppAdminDepartamentosRoute
   '/app/admin/destinos': typeof AppAdminDestinosRoute
   '/app/admin/empresas': typeof AppAdminEmpresasRoute
@@ -214,6 +222,7 @@ export interface FileRoutesById {
   '/app/admin/categorias': typeof AppAdminCategoriasRoute
   '/app/admin/cidades': typeof AppAdminCidadesRoute
   '/app/admin/config': typeof AppAdminConfigRoute
+  '/app/admin/delegacoes': typeof AppAdminDelegacoesRoute
   '/app/admin/departamentos': typeof AppAdminDepartamentosRoute
   '/app/admin/destinos': typeof AppAdminDestinosRoute
   '/app/admin/empresas': typeof AppAdminEmpresasRoute
@@ -241,6 +250,7 @@ export interface FileRouteTypes {
     | '/app/admin/categorias'
     | '/app/admin/cidades'
     | '/app/admin/config'
+    | '/app/admin/delegacoes'
     | '/app/admin/departamentos'
     | '/app/admin/destinos'
     | '/app/admin/empresas'
@@ -265,6 +275,7 @@ export interface FileRouteTypes {
     | '/app/admin/categorias'
     | '/app/admin/cidades'
     | '/app/admin/config'
+    | '/app/admin/delegacoes'
     | '/app/admin/departamentos'
     | '/app/admin/destinos'
     | '/app/admin/empresas'
@@ -290,6 +301,7 @@ export interface FileRouteTypes {
     | '/app/admin/categorias'
     | '/app/admin/cidades'
     | '/app/admin/config'
+    | '/app/admin/delegacoes'
     | '/app/admin/departamentos'
     | '/app/admin/destinos'
     | '/app/admin/empresas'
@@ -449,6 +461,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAdminDepartamentosRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/admin/delegacoes': {
+      id: '/app/admin/delegacoes'
+      path: '/admin/delegacoes'
+      fullPath: '/app/admin/delegacoes'
+      preLoaderRoute: typeof AppAdminDelegacoesRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/admin/config': {
       id: '/app/admin/config'
       path: '/admin/config'
@@ -485,6 +504,7 @@ interface AppRouteChildren {
   AppAdminCategoriasRoute: typeof AppAdminCategoriasRoute
   AppAdminCidadesRoute: typeof AppAdminCidadesRoute
   AppAdminConfigRoute: typeof AppAdminConfigRoute
+  AppAdminDelegacoesRoute: typeof AppAdminDelegacoesRoute
   AppAdminDepartamentosRoute: typeof AppAdminDepartamentosRoute
   AppAdminDestinosRoute: typeof AppAdminDestinosRoute
   AppAdminEmpresasRoute: typeof AppAdminEmpresasRoute
@@ -508,6 +528,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppAdminCategoriasRoute: AppAdminCategoriasRoute,
   AppAdminCidadesRoute: AppAdminCidadesRoute,
   AppAdminConfigRoute: AppAdminConfigRoute,
+  AppAdminDelegacoesRoute: AppAdminDelegacoesRoute,
   AppAdminDepartamentosRoute: AppAdminDepartamentosRoute,
   AppAdminDestinosRoute: AppAdminDestinosRoute,
   AppAdminEmpresasRoute: AppAdminEmpresasRoute,
