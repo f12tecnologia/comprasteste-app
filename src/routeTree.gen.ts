@@ -13,7 +13,6 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppIndexRouteImport } from './routes/app.index'
-import { Route as AppSolicitacoesRouteImport } from './routes/app.solicitacoes'
 import { Route as AppRelatoriosRouteImport } from './routes/app.relatorios'
 import { Route as AppPerfilRouteImport } from './routes/app.perfil'
 import { Route as AppNotificacoesRouteImport } from './routes/app.notificacoes'
@@ -21,6 +20,7 @@ import { Route as AppFinanceiroRouteImport } from './routes/app.financeiro'
 import { Route as AppEstoqueRouteImport } from './routes/app.estoque'
 import { Route as AppComprasRouteImport } from './routes/app.compras'
 import { Route as AppAprovacoesRouteImport } from './routes/app.aprovacoes'
+import { Route as AppSolicitacoesIndexRouteImport } from './routes/app.solicitacoes.index'
 import { Route as AppSolicitacoesNovaRouteImport } from './routes/app.solicitacoes.nova'
 import { Route as AppSolicitacoesIdRouteImport } from './routes/app.solicitacoes.$id'
 import { Route as AppAdminUsuariosRouteImport } from './routes/app.admin.usuarios'
@@ -50,11 +50,6 @@ const IndexRoute = IndexRouteImport.update({
 const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppSolicitacoesRoute = AppSolicitacoesRouteImport.update({
-  id: '/solicitacoes',
-  path: '/solicitacoes',
   getParentRoute: () => AppRoute,
 } as any)
 const AppRelatoriosRoute = AppRelatoriosRouteImport.update({
@@ -92,15 +87,20 @@ const AppAprovacoesRoute = AppAprovacoesRouteImport.update({
   path: '/aprovacoes',
   getParentRoute: () => AppRoute,
 } as any)
+const AppSolicitacoesIndexRoute = AppSolicitacoesIndexRouteImport.update({
+  id: '/solicitacoes/',
+  path: '/solicitacoes/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppSolicitacoesNovaRoute = AppSolicitacoesNovaRouteImport.update({
-  id: '/nova',
-  path: '/nova',
-  getParentRoute: () => AppSolicitacoesRoute,
+  id: '/solicitacoes/nova',
+  path: '/solicitacoes/nova',
+  getParentRoute: () => AppRoute,
 } as any)
 const AppSolicitacoesIdRoute = AppSolicitacoesIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => AppSolicitacoesRoute,
+  id: '/solicitacoes/$id',
+  path: '/solicitacoes/$id',
+  getParentRoute: () => AppRoute,
 } as any)
 const AppAdminUsuariosRoute = AppAdminUsuariosRouteImport.update({
   id: '/admin/usuarios',
@@ -154,7 +154,6 @@ export interface FileRoutesByFullPath {
   '/app/notificacoes': typeof AppNotificacoesRoute
   '/app/perfil': typeof AppPerfilRoute
   '/app/relatorios': typeof AppRelatoriosRoute
-  '/app/solicitacoes': typeof AppSolicitacoesRouteWithChildren
   '/app/': typeof AppIndexRoute
   '/app/admin/categorias': typeof AppAdminCategoriasRoute
   '/app/admin/config': typeof AppAdminConfigRoute
@@ -166,6 +165,7 @@ export interface FileRoutesByFullPath {
   '/app/admin/usuarios': typeof AppAdminUsuariosRoute
   '/app/solicitacoes/$id': typeof AppSolicitacoesIdRoute
   '/app/solicitacoes/nova': typeof AppSolicitacoesNovaRoute
+  '/app/solicitacoes/': typeof AppSolicitacoesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -177,7 +177,6 @@ export interface FileRoutesByTo {
   '/app/notificacoes': typeof AppNotificacoesRoute
   '/app/perfil': typeof AppPerfilRoute
   '/app/relatorios': typeof AppRelatoriosRoute
-  '/app/solicitacoes': typeof AppSolicitacoesRouteWithChildren
   '/app': typeof AppIndexRoute
   '/app/admin/categorias': typeof AppAdminCategoriasRoute
   '/app/admin/config': typeof AppAdminConfigRoute
@@ -189,6 +188,7 @@ export interface FileRoutesByTo {
   '/app/admin/usuarios': typeof AppAdminUsuariosRoute
   '/app/solicitacoes/$id': typeof AppSolicitacoesIdRoute
   '/app/solicitacoes/nova': typeof AppSolicitacoesNovaRoute
+  '/app/solicitacoes': typeof AppSolicitacoesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -202,7 +202,6 @@ export interface FileRoutesById {
   '/app/notificacoes': typeof AppNotificacoesRoute
   '/app/perfil': typeof AppPerfilRoute
   '/app/relatorios': typeof AppRelatoriosRoute
-  '/app/solicitacoes': typeof AppSolicitacoesRouteWithChildren
   '/app/': typeof AppIndexRoute
   '/app/admin/categorias': typeof AppAdminCategoriasRoute
   '/app/admin/config': typeof AppAdminConfigRoute
@@ -214,6 +213,7 @@ export interface FileRoutesById {
   '/app/admin/usuarios': typeof AppAdminUsuariosRoute
   '/app/solicitacoes/$id': typeof AppSolicitacoesIdRoute
   '/app/solicitacoes/nova': typeof AppSolicitacoesNovaRoute
+  '/app/solicitacoes/': typeof AppSolicitacoesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -228,7 +228,6 @@ export interface FileRouteTypes {
     | '/app/notificacoes'
     | '/app/perfil'
     | '/app/relatorios'
-    | '/app/solicitacoes'
     | '/app/'
     | '/app/admin/categorias'
     | '/app/admin/config'
@@ -240,6 +239,7 @@ export interface FileRouteTypes {
     | '/app/admin/usuarios'
     | '/app/solicitacoes/$id'
     | '/app/solicitacoes/nova'
+    | '/app/solicitacoes/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -251,7 +251,6 @@ export interface FileRouteTypes {
     | '/app/notificacoes'
     | '/app/perfil'
     | '/app/relatorios'
-    | '/app/solicitacoes'
     | '/app'
     | '/app/admin/categorias'
     | '/app/admin/config'
@@ -263,6 +262,7 @@ export interface FileRouteTypes {
     | '/app/admin/usuarios'
     | '/app/solicitacoes/$id'
     | '/app/solicitacoes/nova'
+    | '/app/solicitacoes'
   id:
     | '__root__'
     | '/'
@@ -275,7 +275,6 @@ export interface FileRouteTypes {
     | '/app/notificacoes'
     | '/app/perfil'
     | '/app/relatorios'
-    | '/app/solicitacoes'
     | '/app/'
     | '/app/admin/categorias'
     | '/app/admin/config'
@@ -287,6 +286,7 @@ export interface FileRouteTypes {
     | '/app/admin/usuarios'
     | '/app/solicitacoes/$id'
     | '/app/solicitacoes/nova'
+    | '/app/solicitacoes/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -323,13 +323,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/app/'
       preLoaderRoute: typeof AppIndexRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/solicitacoes': {
-      id: '/app/solicitacoes'
-      path: '/solicitacoes'
-      fullPath: '/app/solicitacoes'
-      preLoaderRoute: typeof AppSolicitacoesRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/relatorios': {
@@ -381,19 +374,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAprovacoesRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/solicitacoes/': {
+      id: '/app/solicitacoes/'
+      path: '/solicitacoes'
+      fullPath: '/app/solicitacoes/'
+      preLoaderRoute: typeof AppSolicitacoesIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/solicitacoes/nova': {
       id: '/app/solicitacoes/nova'
-      path: '/nova'
+      path: '/solicitacoes/nova'
       fullPath: '/app/solicitacoes/nova'
       preLoaderRoute: typeof AppSolicitacoesNovaRouteImport
-      parentRoute: typeof AppSolicitacoesRoute
+      parentRoute: typeof AppRoute
     }
     '/app/solicitacoes/$id': {
       id: '/app/solicitacoes/$id'
-      path: '/$id'
+      path: '/solicitacoes/$id'
       fullPath: '/app/solicitacoes/$id'
       preLoaderRoute: typeof AppSolicitacoesIdRouteImport
-      parentRoute: typeof AppSolicitacoesRoute
+      parentRoute: typeof AppRoute
     }
     '/app/admin/usuarios': {
       id: '/app/admin/usuarios'
@@ -454,20 +454,6 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface AppSolicitacoesRouteChildren {
-  AppSolicitacoesIdRoute: typeof AppSolicitacoesIdRoute
-  AppSolicitacoesNovaRoute: typeof AppSolicitacoesNovaRoute
-}
-
-const AppSolicitacoesRouteChildren: AppSolicitacoesRouteChildren = {
-  AppSolicitacoesIdRoute: AppSolicitacoesIdRoute,
-  AppSolicitacoesNovaRoute: AppSolicitacoesNovaRoute,
-}
-
-const AppSolicitacoesRouteWithChildren = AppSolicitacoesRoute._addFileChildren(
-  AppSolicitacoesRouteChildren,
-)
-
 interface AppRouteChildren {
   AppAprovacoesRoute: typeof AppAprovacoesRoute
   AppComprasRoute: typeof AppComprasRoute
@@ -476,7 +462,6 @@ interface AppRouteChildren {
   AppNotificacoesRoute: typeof AppNotificacoesRoute
   AppPerfilRoute: typeof AppPerfilRoute
   AppRelatoriosRoute: typeof AppRelatoriosRoute
-  AppSolicitacoesRoute: typeof AppSolicitacoesRouteWithChildren
   AppIndexRoute: typeof AppIndexRoute
   AppAdminCategoriasRoute: typeof AppAdminCategoriasRoute
   AppAdminConfigRoute: typeof AppAdminConfigRoute
@@ -486,6 +471,9 @@ interface AppRouteChildren {
   AppAdminFornecedoresRoute: typeof AppAdminFornecedoresRoute
   AppAdminItensRoute: typeof AppAdminItensRoute
   AppAdminUsuariosRoute: typeof AppAdminUsuariosRoute
+  AppSolicitacoesIdRoute: typeof AppSolicitacoesIdRoute
+  AppSolicitacoesNovaRoute: typeof AppSolicitacoesNovaRoute
+  AppSolicitacoesIndexRoute: typeof AppSolicitacoesIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -496,7 +484,6 @@ const AppRouteChildren: AppRouteChildren = {
   AppNotificacoesRoute: AppNotificacoesRoute,
   AppPerfilRoute: AppPerfilRoute,
   AppRelatoriosRoute: AppRelatoriosRoute,
-  AppSolicitacoesRoute: AppSolicitacoesRouteWithChildren,
   AppIndexRoute: AppIndexRoute,
   AppAdminCategoriasRoute: AppAdminCategoriasRoute,
   AppAdminConfigRoute: AppAdminConfigRoute,
@@ -506,6 +493,9 @@ const AppRouteChildren: AppRouteChildren = {
   AppAdminFornecedoresRoute: AppAdminFornecedoresRoute,
   AppAdminItensRoute: AppAdminItensRoute,
   AppAdminUsuariosRoute: AppAdminUsuariosRoute,
+  AppSolicitacoesIdRoute: AppSolicitacoesIdRoute,
+  AppSolicitacoesNovaRoute: AppSolicitacoesNovaRoute,
+  AppSolicitacoesIndexRoute: AppSolicitacoesIndexRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
@@ -518,13 +508,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

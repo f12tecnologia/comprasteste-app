@@ -28,7 +28,7 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { downloadCSV } from "@/lib/export-csv";
 
-export const Route = createFileRoute("/app/solicitacoes")({
+export const Route = createFileRoute("/app/solicitacoes/")({
   head: () => ({ meta: [{ title: "Minhas Solicitações — Solicita" }] }),
   component: SolicitacoesPage,
 });
