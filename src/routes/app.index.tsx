@@ -20,6 +20,7 @@ import {
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { NeonCard } from "@/components/neon-card";
 
 export const Route = createFileRoute("/app/")({
   head: () => ({ meta: [{ title: "Dashboard — Solicita" }] }),
@@ -86,7 +87,7 @@ function Dashboard() {
         </p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 stagger-children sm:grid-cols-2 lg:grid-cols-4">
         <StatCard icon={FileText} label="Minhas solicitações" value={String(mine.length)} tone="primary" />
         <StatCard icon={Clock} label="Em andamento" value={String(pending)} tone="warning" />
         <StatCard icon={CheckSquare} label="Concluídas no mês" value={String(inMonth.length)} tone="success" />
@@ -182,12 +183,12 @@ function StatCard({
     accent: "bg-accent/20 text-accent-foreground",
   } as const;
   return (
-    <div className="rounded-xl border border-border bg-card p-5">
+    <NeonCard tone={tone === "warning" ? "warning" : tone === "success" ? "success" : tone === "accent" ? "accent" : "primary"}>
       <div className={`inline-flex h-9 w-9 items-center justify-center rounded-lg ${tones[tone]}`}>
         <Icon className="h-4 w-4" />
       </div>
       <div className="mt-3 text-2xl font-semibold">{value}</div>
       <div className="text-xs text-muted-foreground">{label}</div>
-    </div>
+    </NeonCard>
   );
 }

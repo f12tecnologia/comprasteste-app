@@ -51,6 +51,10 @@
   --color-sidebar-ring: var(--sidebar-ring);
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-heading: "Sora", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --animate-neon-pulse: neon-pulse 3s ease-in-out infinite;
+  --animate-neon-border-flow: neon-border-flow 4s ease-in-out infinite;
+  --animate-page-in: page-in 0.32s ease-out both;
+  --animate-stagger-in: stagger-in 0.4s ease-out both;
 }
 
 :root {
@@ -92,6 +96,15 @@
   --sidebar-accent-foreground: oklch(0.99 0.005 95);
   --sidebar-border: oklch(0.3 0.03 200);
   --sidebar-ring: oklch(0.75 0.15 75);
+  /* Neon tokens (derived from semantic --primary/--accent, oklch) */
+  --neon-primary: var(--primary);
+  --neon-accent: var(--accent);
+  --neon-success: var(--success);
+  --neon-glow-sm: 0 0 10px color-mix(in oklab, var(--neon-primary) 30%, transparent);
+  --neon-glow-md: 0 0 22px color-mix(in oklab, var(--neon-primary) 42%, transparent),
+                  0 0 44px color-mix(in oklab, var(--neon-primary) 14%, transparent);
+  --neon-glow-lg: 0 0 30px color-mix(in oklab, var(--neon-primary) 55%, transparent),
+                  0 0 60px color-mix(in oklab, var(--neon-primary) 18%, transparent);
 }
 
 .dark {
@@ -131,6 +144,85 @@
   --sidebar-accent-foreground: oklch(0.95 0.01 95);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.78 0.15 75);
+  --neon-glow-sm: 0 0 12px color-mix(in oklab, var(--neon-primary) 40%, transparent);
+  --neon-glow-md: 0 0 24px color-mix(in oklab, var(--neon-primary) 55%, transparent),
+                  0 0 48px color-mix(in oklab, var(--neon-primary) 20%, transparent);
+  --neon-glow-lg: 0 0 34px color-mix(in oklab, var(--neon-primary) 70%, transparent),
+                  0 0 68px color-mix(in oklab, var(--neon-primary) 25%, transparent);
+}
+
+@keyframes neon-pulse {
+  0%, 100% { box-shadow: var(--neon-glow-sm); }
+  50%      { box-shadow: var(--neon-glow-md); }
+}
+@keyframes neon-border-flow {
+  0%, 100% { border-color: color-mix(in oklab, var(--neon-primary) 30%, transparent); }
+  50%      { border-color: color-mix(in oklab, var(--neon-primary) 65%, transparent); }
+}
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes stagger-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Reusable neon card surface. Variant chooses which token drives the glow. */
+@utility neon-card {
+  position: relative;
+  border-radius: var(--radius-xl);
+  border: 1px solid color-mix(in oklab, var(--neon-primary) 35%, transparent);
+  background: color-mix(in oklab, var(--card) 88%, transparent);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--neon-glow-sm);
+  transition: transform 0.25s ease-out, box-shadow 0.3s ease-out, border-color 0.3s ease-out;
+  animation: neon-border-flow 4s ease-in-out infinite;
+  &:hover { transform: translateY(-2px); box-shadow: var(--neon-glow-md); animation-play-state: paused; }
+  &:active { transform: scale(0.98); }
+  &:focus-visible { outline: 2px solid var(--neon-primary); outline-offset: 2px; }
+}
+@utility neon-accent {
+  --neon-primary: var(--accent);
+}
+@utility neon-success {
+  --neon-primary: var(--success);
+}
+@utility neon-warning {
+  --neon-primary: var(--warning);
+}
+
+/* Stagger helper: each direct child gets a small incremental delay */
+@utility stagger-children {
+  & > * {
+    animation: stagger-in 0.4s ease-out both;
+  }
+  & > *:nth-child(1) { animation-delay: 0ms; }
+  & > *:nth-child(2) { animation-delay: 60ms; }
+  & > *:nth-child(3) { animation-delay: 120ms; }
+  & > *:nth-child(4) { animation-delay: 180ms; }
+  & > *:nth-child(5) { animation-delay: 240ms; }
+  & > *:nth-child(6) { animation-delay: 300ms; }
+  & > *:nth-child(7) { animation-delay: 360ms; }
+  & > *:nth-child(8) { animation-delay: 420ms; }
+  & > *:nth-child(n+9) { animation-delay: 480ms; }
+}
+
+/* Safe area helpers */
+@utility safe-pt {
+  padding-top: env(safe-area-inset-top);
+}
+@utility safe-pb {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @layer base {
