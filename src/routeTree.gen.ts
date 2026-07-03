@@ -16,6 +16,7 @@ import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppSolicitacoesRouteImport } from './routes/app.solicitacoes'
 import { Route as AppRelatoriosRouteImport } from './routes/app.relatorios'
 import { Route as AppPerfilRouteImport } from './routes/app.perfil'
+import { Route as AppNotificacoesRouteImport } from './routes/app.notificacoes'
 import { Route as AppFinanceiroRouteImport } from './routes/app.financeiro'
 import { Route as AppEstoqueRouteImport } from './routes/app.estoque'
 import { Route as AppComprasRouteImport } from './routes/app.compras'
@@ -64,6 +65,11 @@ const AppRelatoriosRoute = AppRelatoriosRouteImport.update({
 const AppPerfilRoute = AppPerfilRouteImport.update({
   id: '/perfil',
   path: '/perfil',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppNotificacoesRoute = AppNotificacoesRouteImport.update({
+  id: '/notificacoes',
+  path: '/notificacoes',
   getParentRoute: () => AppRoute,
 } as any)
 const AppFinanceiroRoute = AppFinanceiroRouteImport.update({
@@ -145,6 +151,7 @@ export interface FileRoutesByFullPath {
   '/app/compras': typeof AppComprasRoute
   '/app/estoque': typeof AppEstoqueRoute
   '/app/financeiro': typeof AppFinanceiroRoute
+  '/app/notificacoes': typeof AppNotificacoesRoute
   '/app/perfil': typeof AppPerfilRoute
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app/solicitacoes': typeof AppSolicitacoesRouteWithChildren
@@ -167,6 +174,7 @@ export interface FileRoutesByTo {
   '/app/compras': typeof AppComprasRoute
   '/app/estoque': typeof AppEstoqueRoute
   '/app/financeiro': typeof AppFinanceiroRoute
+  '/app/notificacoes': typeof AppNotificacoesRoute
   '/app/perfil': typeof AppPerfilRoute
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app/solicitacoes': typeof AppSolicitacoesRouteWithChildren
@@ -191,6 +199,7 @@ export interface FileRoutesById {
   '/app/compras': typeof AppComprasRoute
   '/app/estoque': typeof AppEstoqueRoute
   '/app/financeiro': typeof AppFinanceiroRoute
+  '/app/notificacoes': typeof AppNotificacoesRoute
   '/app/perfil': typeof AppPerfilRoute
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app/solicitacoes': typeof AppSolicitacoesRouteWithChildren
@@ -216,6 +225,7 @@ export interface FileRouteTypes {
     | '/app/compras'
     | '/app/estoque'
     | '/app/financeiro'
+    | '/app/notificacoes'
     | '/app/perfil'
     | '/app/relatorios'
     | '/app/solicitacoes'
@@ -238,6 +248,7 @@ export interface FileRouteTypes {
     | '/app/compras'
     | '/app/estoque'
     | '/app/financeiro'
+    | '/app/notificacoes'
     | '/app/perfil'
     | '/app/relatorios'
     | '/app/solicitacoes'
@@ -261,6 +272,7 @@ export interface FileRouteTypes {
     | '/app/compras'
     | '/app/estoque'
     | '/app/financeiro'
+    | '/app/notificacoes'
     | '/app/perfil'
     | '/app/relatorios'
     | '/app/solicitacoes'
@@ -332,6 +344,13 @@ declare module '@tanstack/react-router' {
       path: '/perfil'
       fullPath: '/app/perfil'
       preLoaderRoute: typeof AppPerfilRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/notificacoes': {
+      id: '/app/notificacoes'
+      path: '/notificacoes'
+      fullPath: '/app/notificacoes'
+      preLoaderRoute: typeof AppNotificacoesRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/financeiro': {
@@ -454,6 +473,7 @@ interface AppRouteChildren {
   AppComprasRoute: typeof AppComprasRoute
   AppEstoqueRoute: typeof AppEstoqueRoute
   AppFinanceiroRoute: typeof AppFinanceiroRoute
+  AppNotificacoesRoute: typeof AppNotificacoesRoute
   AppPerfilRoute: typeof AppPerfilRoute
   AppRelatoriosRoute: typeof AppRelatoriosRoute
   AppSolicitacoesRoute: typeof AppSolicitacoesRouteWithChildren
@@ -473,6 +493,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppComprasRoute: AppComprasRoute,
   AppEstoqueRoute: AppEstoqueRoute,
   AppFinanceiroRoute: AppFinanceiroRoute,
+  AppNotificacoesRoute: AppNotificacoesRoute,
   AppPerfilRoute: AppPerfilRoute,
   AppRelatoriosRoute: AppRelatoriosRoute,
   AppSolicitacoesRoute: AppSolicitacoesRouteWithChildren,
@@ -497,13 +518,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
