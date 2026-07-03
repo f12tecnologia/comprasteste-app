@@ -205,6 +205,18 @@ export function NotificationsBell() {
             </ul>
           )}
         </ScrollArea>
+        <div className="border-t border-border px-4 py-2 text-center">
+          <button
+            type="button"
+            className="text-xs text-primary hover:underline"
+            onClick={() => {
+              setOpen(false);
+              navigate({ to: "/app/notificacoes" });
+            }}
+          >
+            Ver todas as notificações
+          </button>
+        </div>
       </PopoverContent>
     </Popover>
   );
