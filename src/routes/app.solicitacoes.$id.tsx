@@ -53,6 +53,7 @@ import { cn } from "@/lib/utils";
 import { AttachmentsSection } from "@/components/solicitation/attachments-section";
 import { QuotationsSection } from "@/components/solicitation/quotations-section";
 import { PaymentSection } from "@/components/solicitation/payment-section";
+import { ReceiptSection } from "@/components/solicitation/receipt-section";
 
 export const Route = createFileRoute("/app/solicitacoes/$id")({
   head: () => ({ meta: [{ title: "Solicitação — Solicita" }] }),
@@ -331,6 +332,7 @@ function SolicitacaoDetail() {
 
           <QuotationsSection solicitationId={s.id} items={itemsQ.data ?? []} />
           <PaymentSection solicitation={s} />
+          <ReceiptSection solicitationId={s.id} items={itemsQ.data ?? []} />
           <AttachmentsSection solicitationId={s.id} />
         </div>
 
