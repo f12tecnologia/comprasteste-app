@@ -76,7 +76,7 @@ function AprovacoesPage() {
           </div>
         </Card>
       ) : (
-        <Card className="overflow-hidden">
+        <Card className="overflow-hidden neon-card neon-warning md:!animate-none">
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="bg-muted/50 text-xs uppercase text-muted-foreground">
