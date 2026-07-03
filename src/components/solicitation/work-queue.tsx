@@ -116,7 +116,7 @@ function QueueTable({
   heading: string; rows: SolicitationRow[]; loading: boolean; empty: string;
 }) {
   return (
-    <Card className="overflow-hidden">
+    <Card className={cn("overflow-hidden", heading === "Pendentes" && "neon-card neon-accent")}>
       <div className="border-b border-border px-4 py-3 text-sm font-medium">{heading}</div>
       {loading ? (
         <div className="p-10 text-center text-sm text-muted-foreground">Carregando...</div>
