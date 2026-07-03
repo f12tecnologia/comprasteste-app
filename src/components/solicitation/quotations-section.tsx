@@ -543,7 +543,12 @@ function NewQuotationDialog({
       }
     },
     onSuccess: () => { toast.success("Cotação criada"); onClose(); },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => {
+      const msg = e.message?.includes("quotations_solicitation_id_supplier_id_key")
+        ? "Fornecer ja cotado selecione Outro"
+        : e.message;
+      toast.error(msg);
+    },
   });
 
   return (
