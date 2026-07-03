@@ -20,6 +20,7 @@ import {
   Users as UsersIcon,
   BarChart3,
   User as UserIcon,
+  Bell,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -49,6 +50,8 @@ const NAV: { section: string; items: NavItem[] }[] = [
     section: "Geral",
     items: [
       { to: "/app", label: "Dashboard", icon: LayoutDashboard },
+      { to: "/app/notificacoes", label: "Notificações", icon: Bell },
+      { to: "/app/perfil", label: "Meu Perfil", icon: UserIcon },
       {
         to: "/app/relatorios",
         label: "Relatórios",
