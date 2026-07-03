@@ -14,10 +14,14 @@ import { Route as AppRouteImport } from './routes/app'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppRelatoriosRouteImport } from './routes/app.relatorios'
+import { Route as AppRecebimentosRouteImport } from './routes/app.recebimentos'
 import { Route as AppPerfilRouteImport } from './routes/app.perfil'
 import { Route as AppNotificacoesRouteImport } from './routes/app.notificacoes'
+import { Route as AppMovimentacoesRouteImport } from './routes/app.movimentacoes'
 import { Route as AppFinanceiroRouteImport } from './routes/app.financeiro'
 import { Route as AppEstoqueRouteImport } from './routes/app.estoque'
+import { Route as AppEmprestimosRouteImport } from './routes/app.emprestimos'
+import { Route as AppCotacoesRouteImport } from './routes/app.cotacoes'
 import { Route as AppComprasRouteImport } from './routes/app.compras'
 import { Route as AppAprovacoesRouteImport } from './routes/app.aprovacoes'
 import { Route as AppSolicitacoesIndexRouteImport } from './routes/app.solicitacoes.index'
@@ -29,7 +33,9 @@ import { Route as AppAdminFornecedoresRouteImport } from './routes/app.admin.for
 import { Route as AppAdminEmpresasRouteImport } from './routes/app.admin.empresas'
 import { Route as AppAdminDestinosRouteImport } from './routes/app.admin.destinos'
 import { Route as AppAdminDepartamentosRouteImport } from './routes/app.admin.departamentos'
+import { Route as AppAdminDelegacoesRouteImport } from './routes/app.admin.delegacoes'
 import { Route as AppAdminConfigRouteImport } from './routes/app.admin.config'
+import { Route as AppAdminCidadesRouteImport } from './routes/app.admin.cidades'
 import { Route as AppAdminCategoriasRouteImport } from './routes/app.admin.categorias'
 
 const AuthRoute = AuthRouteImport.update({
@@ -57,6 +63,11 @@ const AppRelatoriosRoute = AppRelatoriosRouteImport.update({
   path: '/relatorios',
   getParentRoute: () => AppRoute,
 } as any)
+const AppRecebimentosRoute = AppRecebimentosRouteImport.update({
+  id: '/recebimentos',
+  path: '/recebimentos',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppPerfilRoute = AppPerfilRouteImport.update({
   id: '/perfil',
   path: '/perfil',
@@ -67,6 +78,11 @@ const AppNotificacoesRoute = AppNotificacoesRouteImport.update({
   path: '/notificacoes',
   getParentRoute: () => AppRoute,
 } as any)
+const AppMovimentacoesRoute = AppMovimentacoesRouteImport.update({
+  id: '/movimentacoes',
+  path: '/movimentacoes',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppFinanceiroRoute = AppFinanceiroRouteImport.update({
   id: '/financeiro',
   path: '/financeiro',
@@ -75,6 +91,16 @@ const AppFinanceiroRoute = AppFinanceiroRouteImport.update({
 const AppEstoqueRoute = AppEstoqueRouteImport.update({
   id: '/estoque',
   path: '/estoque',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppEmprestimosRoute = AppEmprestimosRouteImport.update({
+  id: '/emprestimos',
+  path: '/emprestimos',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCotacoesRoute = AppCotacoesRouteImport.update({
+  id: '/cotacoes',
+  path: '/cotacoes',
   getParentRoute: () => AppRoute,
 } as any)
 const AppComprasRoute = AppComprasRouteImport.update({
@@ -132,9 +158,19 @@ const AppAdminDepartamentosRoute = AppAdminDepartamentosRouteImport.update({
   path: '/admin/departamentos',
   getParentRoute: () => AppRoute,
 } as any)
+const AppAdminDelegacoesRoute = AppAdminDelegacoesRouteImport.update({
+  id: '/admin/delegacoes',
+  path: '/admin/delegacoes',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppAdminConfigRoute = AppAdminConfigRouteImport.update({
   id: '/admin/config',
   path: '/admin/config',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAdminCidadesRoute = AppAdminCidadesRouteImport.update({
+  id: '/admin/cidades',
+  path: '/admin/cidades',
   getParentRoute: () => AppRoute,
 } as any)
 const AppAdminCategoriasRoute = AppAdminCategoriasRouteImport.update({
@@ -149,14 +185,20 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/app/aprovacoes': typeof AppAprovacoesRoute
   '/app/compras': typeof AppComprasRoute
+  '/app/cotacoes': typeof AppCotacoesRoute
+  '/app/emprestimos': typeof AppEmprestimosRoute
   '/app/estoque': typeof AppEstoqueRoute
   '/app/financeiro': typeof AppFinanceiroRoute
+  '/app/movimentacoes': typeof AppMovimentacoesRoute
   '/app/notificacoes': typeof AppNotificacoesRoute
   '/app/perfil': typeof AppPerfilRoute
+  '/app/recebimentos': typeof AppRecebimentosRoute
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app/': typeof AppIndexRoute
   '/app/admin/categorias': typeof AppAdminCategoriasRoute
+  '/app/admin/cidades': typeof AppAdminCidadesRoute
   '/app/admin/config': typeof AppAdminConfigRoute
+  '/app/admin/delegacoes': typeof AppAdminDelegacoesRoute
   '/app/admin/departamentos': typeof AppAdminDepartamentosRoute
   '/app/admin/destinos': typeof AppAdminDestinosRoute
   '/app/admin/empresas': typeof AppAdminEmpresasRoute
@@ -172,14 +214,20 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/app/aprovacoes': typeof AppAprovacoesRoute
   '/app/compras': typeof AppComprasRoute
+  '/app/cotacoes': typeof AppCotacoesRoute
+  '/app/emprestimos': typeof AppEmprestimosRoute
   '/app/estoque': typeof AppEstoqueRoute
   '/app/financeiro': typeof AppFinanceiroRoute
+  '/app/movimentacoes': typeof AppMovimentacoesRoute
   '/app/notificacoes': typeof AppNotificacoesRoute
   '/app/perfil': typeof AppPerfilRoute
+  '/app/recebimentos': typeof AppRecebimentosRoute
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app': typeof AppIndexRoute
   '/app/admin/categorias': typeof AppAdminCategoriasRoute
+  '/app/admin/cidades': typeof AppAdminCidadesRoute
   '/app/admin/config': typeof AppAdminConfigRoute
+  '/app/admin/delegacoes': typeof AppAdminDelegacoesRoute
   '/app/admin/departamentos': typeof AppAdminDepartamentosRoute
   '/app/admin/destinos': typeof AppAdminDestinosRoute
   '/app/admin/empresas': typeof AppAdminEmpresasRoute
@@ -197,14 +245,20 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/app/aprovacoes': typeof AppAprovacoesRoute
   '/app/compras': typeof AppComprasRoute
+  '/app/cotacoes': typeof AppCotacoesRoute
+  '/app/emprestimos': typeof AppEmprestimosRoute
   '/app/estoque': typeof AppEstoqueRoute
   '/app/financeiro': typeof AppFinanceiroRoute
+  '/app/movimentacoes': typeof AppMovimentacoesRoute
   '/app/notificacoes': typeof AppNotificacoesRoute
   '/app/perfil': typeof AppPerfilRoute
+  '/app/recebimentos': typeof AppRecebimentosRoute
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app/': typeof AppIndexRoute
   '/app/admin/categorias': typeof AppAdminCategoriasRoute
+  '/app/admin/cidades': typeof AppAdminCidadesRoute
   '/app/admin/config': typeof AppAdminConfigRoute
+  '/app/admin/delegacoes': typeof AppAdminDelegacoesRoute
   '/app/admin/departamentos': typeof AppAdminDepartamentosRoute
   '/app/admin/destinos': typeof AppAdminDestinosRoute
   '/app/admin/empresas': typeof AppAdminEmpresasRoute
@@ -223,14 +277,20 @@ export interface FileRouteTypes {
     | '/auth'
     | '/app/aprovacoes'
     | '/app/compras'
+    | '/app/cotacoes'
+    | '/app/emprestimos'
     | '/app/estoque'
     | '/app/financeiro'
+    | '/app/movimentacoes'
     | '/app/notificacoes'
     | '/app/perfil'
+    | '/app/recebimentos'
     | '/app/relatorios'
     | '/app/'
     | '/app/admin/categorias'
+    | '/app/admin/cidades'
     | '/app/admin/config'
+    | '/app/admin/delegacoes'
     | '/app/admin/departamentos'
     | '/app/admin/destinos'
     | '/app/admin/empresas'
@@ -246,14 +306,20 @@ export interface FileRouteTypes {
     | '/auth'
     | '/app/aprovacoes'
     | '/app/compras'
+    | '/app/cotacoes'
+    | '/app/emprestimos'
     | '/app/estoque'
     | '/app/financeiro'
+    | '/app/movimentacoes'
     | '/app/notificacoes'
     | '/app/perfil'
+    | '/app/recebimentos'
     | '/app/relatorios'
     | '/app'
     | '/app/admin/categorias'
+    | '/app/admin/cidades'
     | '/app/admin/config'
+    | '/app/admin/delegacoes'
     | '/app/admin/departamentos'
     | '/app/admin/destinos'
     | '/app/admin/empresas'
@@ -270,14 +336,20 @@ export interface FileRouteTypes {
     | '/auth'
     | '/app/aprovacoes'
     | '/app/compras'
+    | '/app/cotacoes'
+    | '/app/emprestimos'
     | '/app/estoque'
     | '/app/financeiro'
+    | '/app/movimentacoes'
     | '/app/notificacoes'
     | '/app/perfil'
+    | '/app/recebimentos'
     | '/app/relatorios'
     | '/app/'
     | '/app/admin/categorias'
+    | '/app/admin/cidades'
     | '/app/admin/config'
+    | '/app/admin/delegacoes'
     | '/app/admin/departamentos'
     | '/app/admin/destinos'
     | '/app/admin/empresas'
@@ -332,6 +404,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRelatoriosRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/recebimentos': {
+      id: '/app/recebimentos'
+      path: '/recebimentos'
+      fullPath: '/app/recebimentos'
+      preLoaderRoute: typeof AppRecebimentosRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/perfil': {
       id: '/app/perfil'
       path: '/perfil'
@@ -346,6 +425,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppNotificacoesRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/movimentacoes': {
+      id: '/app/movimentacoes'
+      path: '/movimentacoes'
+      fullPath: '/app/movimentacoes'
+      preLoaderRoute: typeof AppMovimentacoesRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/financeiro': {
       id: '/app/financeiro'
       path: '/financeiro'
@@ -358,6 +444,20 @@ declare module '@tanstack/react-router' {
       path: '/estoque'
       fullPath: '/app/estoque'
       preLoaderRoute: typeof AppEstoqueRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/emprestimos': {
+      id: '/app/emprestimos'
+      path: '/emprestimos'
+      fullPath: '/app/emprestimos'
+      preLoaderRoute: typeof AppEmprestimosRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/cotacoes': {
+      id: '/app/cotacoes'
+      path: '/cotacoes'
+      fullPath: '/app/cotacoes'
+      preLoaderRoute: typeof AppCotacoesRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/compras': {
@@ -437,11 +537,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAdminDepartamentosRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/admin/delegacoes': {
+      id: '/app/admin/delegacoes'
+      path: '/admin/delegacoes'
+      fullPath: '/app/admin/delegacoes'
+      preLoaderRoute: typeof AppAdminDelegacoesRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/admin/config': {
       id: '/app/admin/config'
       path: '/admin/config'
       fullPath: '/app/admin/config'
       preLoaderRoute: typeof AppAdminConfigRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/admin/cidades': {
+      id: '/app/admin/cidades'
+      path: '/admin/cidades'
+      fullPath: '/app/admin/cidades'
+      preLoaderRoute: typeof AppAdminCidadesRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/admin/categorias': {
@@ -457,14 +571,20 @@ declare module '@tanstack/react-router' {
 interface AppRouteChildren {
   AppAprovacoesRoute: typeof AppAprovacoesRoute
   AppComprasRoute: typeof AppComprasRoute
+  AppCotacoesRoute: typeof AppCotacoesRoute
+  AppEmprestimosRoute: typeof AppEmprestimosRoute
   AppEstoqueRoute: typeof AppEstoqueRoute
   AppFinanceiroRoute: typeof AppFinanceiroRoute
+  AppMovimentacoesRoute: typeof AppMovimentacoesRoute
   AppNotificacoesRoute: typeof AppNotificacoesRoute
   AppPerfilRoute: typeof AppPerfilRoute
+  AppRecebimentosRoute: typeof AppRecebimentosRoute
   AppRelatoriosRoute: typeof AppRelatoriosRoute
   AppIndexRoute: typeof AppIndexRoute
   AppAdminCategoriasRoute: typeof AppAdminCategoriasRoute
+  AppAdminCidadesRoute: typeof AppAdminCidadesRoute
   AppAdminConfigRoute: typeof AppAdminConfigRoute
+  AppAdminDelegacoesRoute: typeof AppAdminDelegacoesRoute
   AppAdminDepartamentosRoute: typeof AppAdminDepartamentosRoute
   AppAdminDestinosRoute: typeof AppAdminDestinosRoute
   AppAdminEmpresasRoute: typeof AppAdminEmpresasRoute
@@ -479,14 +599,20 @@ interface AppRouteChildren {
 const AppRouteChildren: AppRouteChildren = {
   AppAprovacoesRoute: AppAprovacoesRoute,
   AppComprasRoute: AppComprasRoute,
+  AppCotacoesRoute: AppCotacoesRoute,
+  AppEmprestimosRoute: AppEmprestimosRoute,
   AppEstoqueRoute: AppEstoqueRoute,
   AppFinanceiroRoute: AppFinanceiroRoute,
+  AppMovimentacoesRoute: AppMovimentacoesRoute,
   AppNotificacoesRoute: AppNotificacoesRoute,
   AppPerfilRoute: AppPerfilRoute,
+  AppRecebimentosRoute: AppRecebimentosRoute,
   AppRelatoriosRoute: AppRelatoriosRoute,
   AppIndexRoute: AppIndexRoute,
   AppAdminCategoriasRoute: AppAdminCategoriasRoute,
+  AppAdminCidadesRoute: AppAdminCidadesRoute,
   AppAdminConfigRoute: AppAdminConfigRoute,
+  AppAdminDelegacoesRoute: AppAdminDelegacoesRoute,
   AppAdminDepartamentosRoute: AppAdminDepartamentosRoute,
   AppAdminDestinosRoute: AppAdminDestinosRoute,
   AppAdminEmpresasRoute: AppAdminEmpresasRoute,

@@ -22,6 +22,11 @@ import {
   User as UserIcon,
   Bell,
   Home,
+  FileSpreadsheet,
+  PackageCheck,
+  ArrowLeftRight,
+  Wrench,
+  UserCog,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -78,6 +83,18 @@ const NAV: { section: string; items: NavItem[] }[] = [
         roles: ["admin", "compras", "gerente_compras"],
       },
       {
+        to: "/app/cotacoes",
+        label: "Cotações",
+        icon: FileSpreadsheet,
+        roles: ["admin", "compras", "gerente_compras", "gerente", "financeiro"],
+      },
+      {
+        to: "/app/recebimentos",
+        label: "Recebimentos",
+        icon: PackageCheck,
+        roles: ["admin", "compras", "gerente_compras", "estoque", "financeiro"],
+      },
+      {
         to: "/app/financeiro",
         label: "Financeiro",
         icon: Wallet,
@@ -94,6 +111,18 @@ const NAV: { section: string; items: NavItem[] }[] = [
         icon: Boxes,
         roles: ["admin", "estoque"],
       },
+      {
+        to: "/app/movimentacoes",
+        label: "Movimentações",
+        icon: ArrowLeftRight,
+        roles: ["admin", "estoque", "gerente"],
+      },
+      {
+        to: "/app/emprestimos",
+        label: "Empréstimos",
+        icon: Wrench,
+        roles: ["admin", "estoque", "gerente"],
+      },
     ],
   },
   {
@@ -106,6 +135,8 @@ const NAV: { section: string; items: NavItem[] }[] = [
       { to: "/app/admin/itens", label: "Itens", icon: Package, roles: ["admin"] },
       { to: "/app/admin/empresas", label: "Empresas", icon: Building2, roles: ["admin"] },
       { to: "/app/admin/destinos", label: "Destinos", icon: MapPin, roles: ["admin"] },
+      { to: "/app/admin/cidades", label: "Cidades", icon: MapPin, roles: ["admin"] },
+      { to: "/app/admin/delegacoes", label: "Delegações", icon: UserCog, roles: ["admin"] },
       { to: "/app/admin/config", label: "Configurações", icon: Settings, roles: ["admin"] },
     ],
   },
