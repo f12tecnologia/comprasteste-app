@@ -456,6 +456,99 @@ export type Database = {
           },
         ]
       }
+      receipt_items: {
+        Row: {
+          created_at: string
+          id: string
+          notes: string | null
+          quantity: number
+          receipt_id: string
+          solicitation_item_id: string
+          stock_item_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          notes?: string | null
+          quantity: number
+          receipt_id: string
+          solicitation_item_id: string
+          stock_item_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          notes?: string | null
+          quantity?: number
+          receipt_id?: string
+          solicitation_item_id?: string
+          stock_item_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "receipt_items_receipt_id_fkey"
+            columns: ["receipt_id"]
+            isOneToOne: false
+            referencedRelation: "receipts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "receipt_items_solicitation_item_id_fkey"
+            columns: ["solicitation_item_id"]
+            isOneToOne: false
+            referencedRelation: "solicitation_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "receipt_items_stock_item_id_fkey"
+            columns: ["stock_item_id"]
+            isOneToOne: false
+            referencedRelation: "stock_items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      receipts: {
+        Row: {
+          created_at: string
+          id: string
+          invoice_number: string | null
+          notes: string | null
+          received_at: string
+          received_by: string
+          solicitation_id: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          invoice_number?: string | null
+          notes?: string | null
+          received_at?: string
+          received_by: string
+          solicitation_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          invoice_number?: string | null
+          notes?: string | null
+          received_at?: string
+          received_by?: string
+          solicitation_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "receipts_solicitation_id_fkey"
+            columns: ["solicitation_id"]
+            isOneToOne: false
+            referencedRelation: "solicitations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       solicitation_attachments: {
         Row: {
           created_at: string
@@ -1022,6 +1115,30 @@ export type Database = {
       can_view_solicitation: {
         Args: { _requester_id: string; _user_id: string }
         Returns: boolean
+      }
+      create_receipt: {
+        Args: {
+          _invoice_number: string
+          _items: Json
+          _notes: string
+          _solicitation_id: string
+        }
+        Returns: {
+          created_at: string
+          id: string
+          invoice_number: string | null
+          notes: string | null
+          received_at: string
+          received_by: string
+          solicitation_id: string
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "receipts"
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
       create_stock_movement: {
         Args: {
